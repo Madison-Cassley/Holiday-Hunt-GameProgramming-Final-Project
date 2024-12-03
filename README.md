@@ -22,19 +22,18 @@ In this puzzle/adventure game, the player is tasked with collecting different ch
 
 ## 🕹️ Gameplay
 
-Players begin with a short introduction with instruction on screen, they can start playing by pressing `Enter`. They will then be placed in the first room and have to start collecting the items (ranging from candycanes/presents/snowballs things like that). Once every item in the room is collected, the door will open to the next room (so on and so forth). There will be a score on the screen to keep track of how many items have been collected (1 point) and how many enemies you have killed. Killing the enemies/monsters is not mandatory to complete the game, but, if you want to get a higher score, you get 1 extra point for killing enemies. If the player is hit by an enemy, their score will go down by 1. The player has 3 lives, one life is equivilent to 1 hit from a monster, monsters can drop health when killed. If you get hit three times without healing, it's game over. When an enemy dies, a sound will play indicating their death, same thing for player death. There will also be a sound for collecting items.
+Players begin with a short introduction with instruction on screen, they can start playing by pressing `Enter`. They will then be placed in the first room and have to start collecting the items (ranging from candycanes/presents/snowballs things like that). Once every item in the room is collected, the door will open to the next room (so on and so forth). There will be a score on the screen to keep track of how many items have been collected (1 point) and how many enemies you have killed. Killing the enemies/monsters is not mandatory to complete the game, but, if you want to get a higher score, you get 1 extra point for killing enemies. If the player is hit by an enemy, their score will go down by 1. The player has 3 lives, one life is equivilent to 1 hit from a monster, monsters can drop health when killed and can also drop speed boosts. If you get hit three times without healing, it's game over. When an enemy dies, a sound will play indicating their death, same thing for player death. There will also be a sound for collecting items.
 
-The player will move using `W,A,S,D` on their keyboards and will simply have to touch items to collect them. The player can use `Space` to swing their weapon and kill enemies (only takes one hit to kill).
+The player will move using `W,A,S,D` on their keyboards and will simply have to touch items to collect them. The player can use `Space` to swing their weapon and kill enemies (only takes one hit to kill). In the Beginning the player will begin by selecting their weapon of choice (for style purposes, not for different damage)
 
 Some things I would like to have but aren't 100% decided on/are not **_needed_** and are based on how much time I have:
 
 * Teacher character's in every other room saying encouraging things/jokes/puns (interactable with `Enter`)
 * Background music
 * Different level difficulties (more objects to collect + more enemies in harder modes)
-* Character sprite selection
 * Easter Egg of my friend as an elf
-* Speed boost dropped by enemies
 * Snowfalling animation (if outside)
+* Eacch weapon does different damage
 
 
 ## 📃 Requirements
@@ -51,13 +50,14 @@ Some things I would like to have but aren't 100% decided on/are not **_needed_**
 11. Each enemy will be walking around with their own animations
 12. Each enemy will be able to damage the player if the player comes in contact with them
 13. Each enemy has a 50% chance of dropping a heart for the player
-14. Enemies will die if hit by player's weapon
-15. Victory screen with final score
-16. Game Over screen
-17. Enemies/Players have death sound
-18. Objects have a collection sound
-19. Players have a pain sound (when hit)
-20. Players will be able to play again directly from the game over screen
+14. Enemy can drop speed boost 50% of the time
+15. Enemies will die if hit by player's weapon
+16. Victory screen with final score
+17. Game Over screen
+18. Enemies/Players have death sound
+19. Objects have a collection sound
+20. Players have a pain sound (when hit)
+21. Players will be able to play again directly from the game over screen
 
 ## 🤖 State Diagrams
 
@@ -71,7 +71,7 @@ Some things I would like to have but aren't 100% decided on/are not **_needed_**
 
 ## 🗺️ Class Diagram
 
-![Class Diagram](https://mermaid.ink/img/pako:eNq1Vdtu1DAQ_RXLUqUC3QpeV7xUe4FKVCBWvFSR0Gw8Tcz6EmyHZVn67_iSbZxtaNkH8pLJOTPjmfGxs6elZkintBRg7ZxDZUAWivjnk4DdyoFDUtA3BSWTCfmAP1AkNpqeeZmYz1p3YcHy-OvLy4462O9A4kI57nbPOJLg-XH9DUs38OyKWCiUuyWUTpsuU5-ZvP3tPULlaMa5GN1TaZlEXTuUdpx6j2C6YuKg-uHsExqZ1hhULhtSeL5c97Zn0Zy_6IG2YT7HOXMZ5nOw3us-X7VvJlu20ZY7rlWP1AjC1f034xKV9S62x2xjuMMMqLlb65-nlBbrqkFVGCeRw4yzUgvBGf61jzTeJ_v4j3VrNfNpW4nH4KDorpXZE60krWVt1GCJ0q7mqiI7dCMhUYInRURlnhQRBXtSRJTtYzX3B_uZ4Q4wW_M759c6H_hZdKMzDGvsB6fECyHfYx21kgF38fgPfP5RrwJBtU0ObUEIe6XYUmg98K1QofE5F109Y1xS8Sg1P0qnG1THWCm0xVkGPhZKd9MN5oMyb93vK-GyESjD_cIG-5uMszNypbgEkW6zeVtuRoklt_UocYtrA8fMlLziyhGocIRZORO0VsUdOOJDoL0B6c1D3zkns8vE42kWoeb9A0YeFlgjbPz51Cbn7JbLLINHvrdQbjLo_ih96DxPPwmdWf4Lr9USD_NMTAlqAe6JXHFYg1rXWgvC7dctFyzHTavyPPSCSjQSOPM_5JigoK7221rQqTcZmE1BCxX8oHV6tVMlnTrT4gU1uq3qw0c6Ct3P_AA2oG79OaPTOxDWfyPjXlc33d8_vO7_AIfYVwM?type=png)
+![Class Diagram](https://mermaid.ink/img/pako:eNq1Vm1v0zAQ_itRpEkDtgm-VnzZ1hYmMTFRTZOmSMiNr42pX4LtUErZf8dvbZzUK0RAvsR-nvP57nx39jYvBYZ8lJcUKTUmaCkRK3hmvjuKNjONNGRF_qbIs_Pz7AN8A-pZNzTMS898EiIssyODv764CNRu_A4xmHBN9OY3gpmV_Dj_AqXuSAYjJhzYZopKLeSmtRRkK-EU2fEDoFpw5aXa_bO3P42UX5Xm3B4t5Y3x1I0GptLUe0BSp6k7sQZ5X3vSaQ841DVIRrg-oGZcrBniB_iDoIvgt1caxGsAfCWECpqC74FcC4lTeG1MTuBXYu1RlxZtKmw96phGSuA6Sgn73d-0Y8OCPH3RAk2NjY5TrCPM6MCt1FO8a3so0ba1UEQTwVukAkR11c4xYcAV2Z-7_VQtiYYIqIiei-9DTHN2VYgvwUUihjHBpaCUYHjWD58LR_34j3YLfm3UNgz6YMfo4Mr1EVd8zWyPGJjyom80FmPE0LKzsYSSmFQ6JOzxxnO1z_OkhSGNnzOxI2uyPJKrkMq40BXhy2wDOiHvqmXYClt3g1a4Qv_bAB8EM3WUvnlsBybgQdb0IxQOZ5DTbRccFl3fIQetsd1z0ALX7wetcNfAv42r67KHzbe9dX_TCzqYqshCG_O75acgXVB2j22nqZu-1bHctbYIWLi7uSPzh-2VAuJNHUNrRKm65HhKhejILoGDNDonwZ4U55tukhr31IkaeB8rqVBwHYGHhRqeIZ34AItdN6mSEVZTYPY6xJ2U8YOTk-ySE4aov3rHTblKElOiqiTxCHOJ-swoe2XKKTP1n2BmWtr0XboT6PF2obpFjLVtN-ZYdPcZ3MfC2rzdY9l-gzmglUlrIWNOrQmLNBjka4PKVQQ99dRbz2P159YzRX7ADZ_CLp6eKRGfIH1ElwtWx9a5EDQj6vOaUBzjsuGxnvwsZ6ZHIYLNa9kpKHJdmWMt8pEZYiRXRV5wK4caLWYbXuYjLRs4y6VoltVu4kshvLR3YI34o6mzfLRAVJk5YGLy6jY8ze3v6RcA5Ww8?type=png)
 
 ## 🧵 Wireframes
 
@@ -88,6 +88,9 @@ Will be using assets from Itchio and _maybe_ creating my own simple backgrounds.
 * [Christmas Icons 2 By Kazzter](https://kazzresources.itch.io/christmas-icons-2)
 * [Base Character By Bagong Games](https://bagong-games.itch.io/hana-caraka-base-character)
 * [Modern Interiors (Free Version By LimeZu)](https://limezu.itch.io/moderninteriors/devlog/244045/free-version-overview-18042021-update)
+* [Modified Hyena Sprite from these to make it a wolf By CraftPix](https://free-game-assets.itch.io/free-enemy-sprite-sheets-pixel-art) View in Assets
+* Re-used enemies sprites from Zelda assignment but re-coloured them View in Assets
+* Re-used hearts sprites from Zelda assignment but recoloured them to have a speed boost
 * The Sprites made by Ian, Vik, and Sandy from the 3rd assignment in Programming 4
 
 #### ✏️ Fonts
