@@ -33,7 +33,7 @@ Some things I would like to have but aren't 100% decided on/are not **_needed_**
 * Different level difficulties (more objects to collect + more enemies in harder modes)
 * Easter Egg of my friend as an elf
 * Snowfalling animation (if outside)
-* Eacch weapon does different damage
+* Each weapon does different damage
 
 
 ## 📃 Requirements
