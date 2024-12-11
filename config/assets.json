@@ -1,0 +1,125 @@
+{
+	"images": [
+		{
+			"name": "background",
+			"path": "./assets/images/background.png",
+			"width": 1196,
+			"height": 513
+		},
+		{
+			"name": "Room_Tiles",
+			"path": "./assets/images/Room_Tiles.png",
+			"width": 320,
+			"height": 320
+		},
+		{
+			"name": "walk",
+			"path": "./assets/images/Player/walk.png",
+			"width": 640,
+			"height": 240
+		},
+		{
+			"name": "spear",
+			"path": "./assets/images/Player/spear.png",
+			"width": 480,
+			"height": 240
+		},
+		{
+			"name": "idle",
+			"path": "./assets/images/Player/idle.png",
+			"width": 320,
+			"height": 240
+		},
+		{
+			"name": "sword",
+			"path": "./assets/images/Player/sword.png",
+			"width": 480,
+			"height": 240
+		},
+        {
+			"name": "bow",
+			"path": "./assets/images/Player/bow.png",
+			"width": 480,
+			"height": 240
+		},
+        {
+			"name": "crossbow",
+			"path": "./assets/images/Player/crossbow.png",
+			"width": 480,
+			"height": 240
+		},
+        {
+			"name": "hurt",
+			"path": "./assets/images/Player/hurt.png",
+			"width": 320,
+			"height": 240
+		},
+        {
+			"name": "death",
+			"path": "./assets/images/Player/death.png",
+			"width": 480,
+			"height": 240
+		},
+		{
+			"name": "enemies",
+			"path": "./assets/images/Enemies/enemies.png",
+			"width": 192,
+			"height": 128
+		},
+		{
+			"name": "hearts_speed",
+			"path": "./assets/images/hearts_speed.png",
+			"width": 96,
+			"height": 16
+		},
+		{
+			"name": "items",
+			"path": "./assets/images/Christmas_Stuff.png",
+			"width": 128,
+			"height": 128
+		}
+	],
+	"fonts": [
+		{
+			"name": "Christmas",
+			"path": "./assets/fonts/Christmas.otf"
+		},
+        {
+			"name": "Daydream",
+			"path": "./assets/fonts/Daysream.ttf"
+		}
+	],
+	"sounds": [
+		{
+			"name": "Enemy_Death",
+			"path": "./assets/sounds/Enemy_Death.wav",
+			"size": 1,
+			"volume": 0.1
+		},
+		{
+			"name": "GameOver",
+			"path": "./assets/sounds/GameOver.wav",
+			"size": 1,
+			"volume": 0.1
+		},
+		{
+			"name": "Title_Music",
+			"path": "./assets/sounds/Title_Music.wav",
+			"size": 1,
+			"volume": 0.1,
+			"loop": true
+		},
+		{
+			"name": "Item_Jingle",
+			"path": "./assets/sounds/Item_Jingle.wav",
+			"size": 1,
+			"volume": 1
+		},
+		{
+			"name": "Victory",
+			"path": "./assets/sounds/Victory.wav",
+			"size": 5,
+			"volume": 0.1
+		}
+	]
+}
