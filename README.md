@@ -97,7 +97,7 @@ Will be using assets from Itchio and _maybe_ creating my own simple backgrounds.
 
 For fonts I wanted a christmas-y one for the titles. Also simpler but cute pixel game fonts for the rest fonts gotten on [Dafont](https://www.dafont.com/)
 
--   [Christmas](https://www.dafont.com/pokemon.font)
+-   [Christmas](https://www.dafont.com/christmas-9.font)
 -   [Daydream](https://www.dafont.com/daydream-3.font)
 
 #### 🔊 Sounds
