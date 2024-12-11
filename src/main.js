@@ -1,11 +1,11 @@
 /**
- * Game Name
+ * HOLIDAY HUNT
  *
- * Authors
+ * Made By Madison Cassley in 2024
  *
- * Brief description
+ * A holiday-themed game where the player must collect christmas themed items while avoiding enemies 
  *
- * Asset sources
+ * VIEW README.MD FOR ALL ASSET SOURCES AND CREDITS
  */
 
 import GameStateName from './enums/GameStateName.js';
