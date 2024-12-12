@@ -13,3 +13,5 @@ const ImageName = {
     Present: 'present',
     SnowBall: 'snow_ball',
 };
+
+export default ImageName;

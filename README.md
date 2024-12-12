@@ -89,6 +89,7 @@ Will be using assets from Itchio and _maybe_ creating my own simple backgrounds.
 * [Base Character By Bagong Games](https://bagong-games.itch.io/hana-caraka-base-character)
 * [Modern Interiors (Free Version By LimeZu)](https://limezu.itch.io/moderninteriors/devlog/244045/free-version-overview-18042021-update)
 * [Modified Hyena Sprite from these to make it a wolf By CraftPix](https://free-game-assets.itch.io/free-enemy-sprite-sheets-pixel-art) View in Assets
+* [Background Image made by Kaleb and found on Adobe Stock](https://stock.adobe.com/ca/images/pixel-art-christmas-landscape-with-red-house-pine-snow-santa-claus-8-bit-game-background/536208968)
 * Re-used enemies sprites from Zelda assignment but re-coloured them View in Assets
 * Re-used hearts sprites from Zelda assignment but recoloured them to have a speed boost
 * The Sprites made by Ian, Vik, and Sandy from the 3rd assignment in Programming 4

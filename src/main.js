@@ -1,7 +1,8 @@
 /**
  * HOLIDAY HUNT
  *
- * Made By Madison Cassley in 2024
+ * Base code given to me by Vikram Singh (vikram.singh@johnabbott.qc.ca)
+ * Made By Madison Cassley (mcassley16@gmail.com) in 2024
  *
  * A holiday-themed game where the player must collect christmas themed items while avoiding enemies 
  *
@@ -21,10 +22,10 @@ import {
 	sounds,
 	stateMachine,
 } from './globals.js';
-import PlayState from './states/PlayState.js';
-import GameOverState from './states/GameOverState.js';
-import VictoryState from './states/VictoryState.js';
-import TitleScreenState from './states/TitleScreenState.js';
+import PlayState from './states/game/PlayState.js';
+import GameOverState from './states/game/GameOverState.js';
+import VictoryState from './states/game/VictoryState.js';
+import TitleScreenState from './states/game/TitleScreenState.js';
 
 // Set the dimensions of the play area.
 canvas.width = CANVAS_WIDTH;
@@ -39,7 +40,7 @@ const {
 	images: imageDefinitions,
 	fonts: fontDefinitions,
 	sounds: soundDefinitions,
-} = await fetch('./src/config.json').then((response) => response.json());
+} = await fetch('../config/assets.json').then((response) => response.json());
 
 // Load all the assets from their definitions.
 images.load(imageDefinitions);
@@ -52,7 +53,7 @@ stateMachine.add(GameStateName.GameOver, new GameOverState());
 stateMachine.add(GameStateName.Victory, new VictoryState());
 stateMachine.add(GameStateName.Play, new PlayState());
 
-stateMachine.change(GameStateName.Play);
+stateMachine.change(GameStateName.TitleScreen);
 
 const game = new Game(
 	stateMachine,
