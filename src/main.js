@@ -26,6 +26,8 @@ import PlayState from './states/game/PlayState.js';
 import GameOverState from './states/game/GameOverState.js';
 import VictoryState from './states/game/VictoryState.js';
 import TitleScreenState from './states/game/TitleScreenState.js';
+import TransitionState from './states/game/TransitionState.js';
+import WeaponSelectState from './states/game/WeaponSelectState.js';
 
 // Set the dimensions of the play area.
 canvas.width = CANVAS_WIDTH;
@@ -52,6 +54,8 @@ stateMachine.add(GameStateName.TitleScreen, new TitleScreenState());
 stateMachine.add(GameStateName.GameOver, new GameOverState());
 stateMachine.add(GameStateName.Victory, new VictoryState());
 stateMachine.add(GameStateName.Play, new PlayState());
+stateMachine.add(GameStateName.Transition, new TransitionState());
+stateMachine.add(GameStateName.WeaponSelect, new WeaponSelectState());
 
 stateMachine.change(GameStateName.TitleScreen);
 

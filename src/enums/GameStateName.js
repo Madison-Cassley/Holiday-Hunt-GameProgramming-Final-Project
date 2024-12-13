@@ -4,6 +4,7 @@ const GameStateName = {
 	Victory: 'victory',
 	TitleScreen: 'title-screen',
 	Transition: 'transition',
+	WeaponSelect: 'weapon-select',
 };
 
 export default GameStateName;
