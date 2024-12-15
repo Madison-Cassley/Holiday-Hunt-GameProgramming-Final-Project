@@ -7,8 +7,8 @@
 			"height": 513
 		},
 		{
-			"name": "Room_Tiles",
-			"path": "./assets/images/Room_Tiles.png",
+			"name": "tiles",
+			"path": "./assets/images/tiles.png",
 			"width": 320,
 			"height": 320
 		},
