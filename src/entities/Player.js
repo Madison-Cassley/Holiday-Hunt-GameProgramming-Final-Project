@@ -19,20 +19,20 @@ import PlayerThrowingState from '../states/entity/player/PlayerThrowingState.js'
 import Pot from '../objects/Pot.js'
 
 export default class Player extends GameEntity {
-	static WIDTH = 14; //32 by 32
-	static HEIGHT = 16;
-	static WALKING_SPRITE_WIDTH = 14; //32 by 32
-	static WALKING_SPRITE_HEIGHT = 32;
-	static SWORD_SWINGING_SPRITE_WIDTH = 32;
-	static SWORD_SWINGING_SPRITE_HEIGHT = 32;
-	static INVULNERABLE_DURATION = 1.5;
+	static WIDTH = 16; //32 by 32, HitBox
+	static HEIGHT = 44;
+	static WALKING_SPRITE_WIDTH = 16; //*5 to get next one 80
+	static WALKING_SPRITE_HEIGHT = 16;
+	static SWORD_SWINGING_SPRITE_WIDTH = 32; //TODO 
+	static SWORD_SWINGING_SPRITE_HEIGHT = 32; //TODO 
+	static INVULNERABLE_DURATION = 1.5; 
 	static INVULNERABLE_FLASH_INTERVAL = 0.1;
 	static MAX_SPEED = 100;
-	static MAX_HEALTH = 6;
-	static CARRYING_SPRITE_WIDTH = 16;
-	static CARRYING_SPRITE_HEIGHT = 32;
-	static LIFTING_SPRITE_WIDTH = 16;
-	static LIFTING_SPRITE_HEIGHT = 32;
+	static MAX_HEALTH = 6; //TODO 
+	static CARRYING_SPRITE_WIDTH = 16; //TODO 
+	static CARRYING_SPRITE_HEIGHT = 32; //TODO 
+	static LIFTING_SPRITE_WIDTH = 16; //TODO 
+	static LIFTING_SPRITE_HEIGHT = 32; //TODO 
 
 
 	/**
@@ -75,8 +75,6 @@ export default class Player extends GameEntity {
 		 * Start the sword's hitbox as nothing for now. Later, in the
 		 * PlayerSwordSwingingState, we'll define the actual dimensions.
 		 */
-		this.swordHitbox = new Hitbox(0, 0, 0, 0, 'blue');
-		this.potHitbox = new Hitbox(0,0,0,0, 'blue');
 
 		/**
 		 * We don't want the hitbox for the player to be the size of the
@@ -100,7 +98,6 @@ export default class Player extends GameEntity {
 		this.alpha = 1;
 		this.invulnerabilityTimer = null;
 		this.stateMachine = this.initializeStateMachine();
-		this.pot = null;
 	}
 
 	render() {
@@ -149,21 +146,6 @@ export default class Player extends GameEntity {
 		stateMachine.change(PlayerStateName.Idle);
 
 		return stateMachine;
-	}
-
-	handlePotLift(){
-		if(input.isKeyPressed(Input.KEYS.ENTER) && this.stateMachine.currentState instanceof PlayerWalkingState) {
-			this.changeState(PlayerStateName.Lifting)
-		}
-		if(input.isKeyPressed(Input.KEYS.ESCAPE)) {
-			this.changeState(PlayerStateName.Idle)
-		}
-	}
-
-	handlePotThrow(){
-		if(input.isKeyPressed(Input.KEYS.ENTER)){
-			this.changeState(PlayerStateName.Throwing)
-		}
 	}
 
 	heal(healthGain){
