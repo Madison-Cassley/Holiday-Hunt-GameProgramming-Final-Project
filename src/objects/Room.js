@@ -4,20 +4,15 @@ import {
 } from '../../lib/Random.js';
 import Sprite from '../../lib/Sprite.js';
 import Vector from '../../lib/Vector.js';
-import EnemyFactory from '../services/EnemyFactory.js';
+import Factory from '../services/Factory.js';
 import Player from '../entities/Player.js';
 import Direction from '../enums/Direction.js';
 import EnemyType from '../enums/EnemyType.js';
 import ImageName from '../enums/ImageName.js';
 import { CANVAS_HEIGHT, CANVAS_WIDTH, images, timer, Debug } from '../globals.js';
 import Doorway from './Doorway.js';
-import Debug from '../../lib/Debug.js';
 import Tile from './Tile.js';
-import Pot from './Pot.js';
-import PlayerLiftingState from '../states/entity/player/PlayerLiftingState.js';
 import Easing from '../../lib/Easing.js';
-import PlayerCarryingState from '../states/entity/player/PlayerCarryingState.js';
-import PlayerThrowingState from '../states/entity/player/PlayerThrowingState.js';
 
 export default class Room {
 	static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
@@ -343,28 +338,28 @@ export default class Room {
 	/**
 	 * @returns An array of enemies for the player to fight.
 	 */
-	generateEntities() {
-		const entities = new Array();
-		const sprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.Enemies),
-			Tile.TILE_SIZE,
-			Tile.TILE_SIZE
-		);
+	// generateEntities() {
+	// 	const entities = new Array();
+	// 	const sprites = Sprite.generateSpritesFromSpriteSheet(
+	// 		images.get(ImageName.Enemies),
+	// 		Tile.TILE_SIZE,
+	// 		Tile.TILE_SIZE
+	// 	);
 
-		/**
-		 * Choose a random enemy type and fill the room with only that type.
-		 * This is more to make each room feel like a different room.
-		 */
-		const enemyType = EnemyType[pickRandomElement(Object.keys(EnemyType))];
+	// 	/**
+	// 	 * Choose a random enemy type and fill the room with only that type.
+	// 	 * This is more to make each room feel like a different room.
+	// 	 */
+	// 	const enemyType = EnemyType[pickRandomElement(Object.keys(EnemyType))];
 
-		for (let i = 0; i < 10; i++) {
-			entities.push(EnemyFactory.createInstance(enemyType, sprites));
-		}
+	// 	for (let i = 0; i < 10; i++) {
+	// 		entities.push(EnemyFactory.createInstance(enemyType, sprites));
+	// 	}
 
-		entities.push(this.player);
+	// 	entities.push(this.player);
 
-		return entities;
-	}
+	// 	return entities;
+	// }
 
 	/**
 	 * @returns An array of objects for the player to interact with.

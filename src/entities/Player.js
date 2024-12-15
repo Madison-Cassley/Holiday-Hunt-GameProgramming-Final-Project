@@ -1,9 +1,8 @@
 import GameEntity from './GameEntity.js';
-import { context, DEBUG, images, sounds, timer,input } from '../globals.js';
+import { context, DEBUG, images, sounds, timer } from '../globals.js';
 import StateMachine from '../../lib/StateMachine.js';
-import PlayerWalkingState from '../states/entity/player/PlayerWalkingState.js';
-import PlayerSwordSwingingState from '../states/entity/player/PlayerSwordSwingingState.js';
-import PlayerIdlingState from '../states/entity/player/PlayerIdlingState.js';
+import PlayerWalkingState from '../states/player/PlayerWalkingState.js';
+import PlayerIdlingState from '../states/player/PlayerIdlingState.js';
 import PlayerStateName from '../enums/PlayerStateName.js';
 import Hitbox from '../../lib/Hitbox.js';
 import ImageName from '../enums/ImageName.js';
@@ -11,23 +10,18 @@ import Sprite from '../../lib/Sprite.js';
 import Room from '../objects/Room.js';
 import Direction from '../enums/Direction.js';
 import SoundName from '../enums/SoundName.js';
-import Input from '../../lib/Input.js';
-import PlayerCarryingState from '../states/entity/player/PlayerCarryingState.js';
-import PlayerLiftingState from '../states/entity/player/PlayerLiftingState.js';
-import PlayerIdleCarryState from '../states/entity/player/PlayerIdleCarryState.js';
-import PlayerThrowingState from '../states/entity/player/PlayerThrowingState.js';
-import Pot from '../objects/Pot.js'
 
 export default class Player extends GameEntity {
 	static WIDTH = 16; //32 by 32, HitBox
 	static HEIGHT = 44;
-	static WALKING_SPRITE_WIDTH = 16; //*5 to get next one 80
-	static WALKING_SPRITE_HEIGHT = 16;
+	static WALKING_SPRITE_WIDTH = 16; //*5 to get next one - 80
+	static WALKING_SPRITE_HEIGHT = 16; //*5 to get next one  - 80
 	static SWORD_SWINGING_SPRITE_WIDTH = 32; //TODO 
 	static SWORD_SWINGING_SPRITE_HEIGHT = 32; //TODO 
 	static INVULNERABLE_DURATION = 1.5; 
 	static INVULNERABLE_FLASH_INTERVAL = 0.1;
-	static MAX_SPEED = 100;
+	static MAX_SPEED = 500;
+    static NORMAL_SPEED = 100;
 	static MAX_HEALTH = 6; //TODO 
 	static CARRYING_SPRITE_WIDTH = 16; //TODO 
 	static CARRYING_SPRITE_HEIGHT = 32; //TODO 
@@ -47,21 +41,6 @@ export default class Player extends GameEntity {
 			images.get(ImageName.PlayerWalk),
 			Player.WALKING_SPRITE_WIDTH,
 			Player.WALKING_SPRITE_HEIGHT
-		);
-		this.swordSwingingSprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.PlayerSword),
-			Player.SWORD_SWINGING_SPRITE_WIDTH,
-			Player.SWORD_SWINGING_SPRITE_HEIGHT
-		);
-		this.carryingSprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.PlayerCarry),
-			Player.CARRYING_SPRITE_WIDTH,
-			Player.WALKING_SPRITE_HEIGHT
-		);
-		this.liftingSprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.PlayerLift),
-			Player.LIFTING_SPRITE_WIDTH,
-			Player.LIFTING_SPRITE_HEIGHT
 		);
 		this.sprites = this.walkingSprites;
 
@@ -91,7 +70,7 @@ export default class Player extends GameEntity {
 		this.position.y = Room.CENTER_Y - Player.HEIGHT / 2;
 		this.dimensions.x = Player.WIDTH;
 		this.dimensions.y = Player.HEIGHT;
-		this.speed = Player.MAX_SPEED;
+		this.speed = Player.NORMAL_SPEED;
 		this.totalHealth = Player.MAX_HEALTH;
 		this.health = Player.MAX_HEALTH;
 		this.isInvulnerable = false;

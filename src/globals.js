@@ -4,7 +4,7 @@ import Sounds from '../lib/Sounds.js';
 import StateMachine from '../lib/StateMachine.js';
 import Timer from '../lib/Timer.js';
 import Input from '../lib/Input.js';
-import Debug from '../../lib/Debug.js'
+import Debug from '../lib/Debug.js'
 
 export const canvas = document.createElement('canvas');
 export const context =

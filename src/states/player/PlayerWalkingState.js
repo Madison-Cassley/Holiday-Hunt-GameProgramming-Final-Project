@@ -1,11 +1,12 @@
-import Animation from '../../../../lib/Animation.js';
-import Input from '../../../../lib/Input.js';
-import State from '../../../../lib/State.js';
-import Player from '../../../entities/Player.js';
-import Direction from '../../../enums/Direction.js';
-import PlayerStateName from '../../../enums/PlayerStateName.js';
-import { input } from '../../../globals.js';
-import Room from '../../../objects/Room.js';
+import Animation from '../../../lib/Animation.js';
+import Input from '../../../lib/Input.js';
+import State from '../../../lib/State.js';
+import Player from '../../entities/Player.js';
+import Direction from '../../enums/Direction.js';
+import PlayerStateName from '../../enums/PlayerStateName.js';
+import { input, context } from '../../globals.js';
+import Room from '../../objects/Room.js';
+import GameEntity from '../../entities/GameEntity.js';
 
 export default class PlayerWalkingState extends State {
 	/**
@@ -21,10 +22,10 @@ export default class PlayerWalkingState extends State {
 
 		this.player = player;
 		this.animation = {
-			[Direction.Up]: new Animation([8, 9, 10, 11], 0.2),
-			[Direction.Down]: new Animation([0, 1, 2, 3], 0.2),
-			[Direction.Left]: new Animation([12, 13, 14, 15], 0.2),
-			[Direction.Right]: new Animation([4, 5, 6, 7], 0.2),
+			[Direction.Up]: new Animation([16, 17, 18, 19,20,21,22,23], 0.1),
+			[Direction.Down]: new Animation([8, 9, 10, 11,12,13,14,15], 0.1),
+			[Direction.Left]: new Animation([0, 1, 2, 3,4,5,6,7], 0.1),
+			[Direction.Right]: new Animation([24, 25, 26, 27,28,29,30,31], 0.1),
 		};
 	}
 
@@ -36,7 +37,6 @@ export default class PlayerWalkingState extends State {
 	update(dt) {
 		this.handleMovement(dt);
 		this.handleSwordSwing();
-		this.player.handlePotLift();
 	}
 
 	handleMovement(dt) {
