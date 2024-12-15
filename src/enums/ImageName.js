@@ -8,7 +8,7 @@ const ImageName = {
     PlayerSpear: 'spear',
     PlayerBow: 'bow',
     PlayerCrossBow: 'crossbow',
-	Tiles: 'tiles',
+	Tiles: 'room',
 	CandyCane: 'candy_cane',
     Present: 'present',
     SnowBall: 'snow_ball',

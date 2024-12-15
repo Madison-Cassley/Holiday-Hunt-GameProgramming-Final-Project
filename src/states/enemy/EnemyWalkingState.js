@@ -1,6 +1,6 @@
 import Animation from '../../../lib/Animation.js';
 import {
-	didSucceedChance,
+	didSucceedPercentChance,
 	getRandomPositiveInteger,
 	pickRandomElement,
 } from '../../../lib/Random.js';
@@ -52,7 +52,7 @@ export default class EnemyWalkingState extends State {
 	 * Otherwise, start the movement timer again.
 	 */
 	decideMovement() {
-		if (didSucceedChance(EnemyWalkingState.IDLE_CHANCE)) {
+		if (didSucceedPercentChance(EnemyWalkingState.IDLE_CHANCE)) {
 			this.enemy.changeState(EnemyStateName.Idle);
 		} else {
 			this.reset();

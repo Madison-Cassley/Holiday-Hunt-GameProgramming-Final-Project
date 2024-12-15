@@ -1,4 +1,4 @@
-import EnemyType from "../enums/";
+import EnemyType from "../enums/EnemyType.js";
 import Snowman from "../entities/enemies/Snowman.js";
 import MintBlob from "../entities/enemies/MintBlob.js";
 

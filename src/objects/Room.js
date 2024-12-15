@@ -9,7 +9,7 @@ import Player from '../entities/Player.js';
 import Direction from '../enums/Direction.js';
 import EnemyType from '../enums/EnemyType.js';
 import ImageName from '../enums/ImageName.js';
-import { CANVAS_HEIGHT, CANVAS_WIDTH, images, timer, Debug } from '../globals.js';
+import { CANVAS_HEIGHT, CANVAS_WIDTH, images, timer, debug } from '../globals.js';
 import Doorway from './Doorway.js';
 import Tile from './Tile.js';
 import Easing from '../../lib/Easing.js';
@@ -338,65 +338,34 @@ export default class Room {
 	/**
 	 * @returns An array of enemies for the player to fight.
 	 */
-	// generateEntities() {
-	// 	const entities = new Array();
-	// 	const sprites = Sprite.generateSpritesFromSpriteSheet(
-	// 		images.get(ImageName.Enemies),
-	// 		Tile.TILE_SIZE,
-	// 		Tile.TILE_SIZE
-	// 	);
+	generateEntities() {
+		const entities = new Array();
+		const sprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.Enemies),
+			Tile.TILE_SIZE,
+			Tile.TILE_SIZE
+		);
 
-	// 	/**
-	// 	 * Choose a random enemy type and fill the room with only that type.
-	// 	 * This is more to make each room feel like a different room.
-	// 	 */
-	// 	const enemyType = EnemyType[pickRandomElement(Object.keys(EnemyType))];
+		/**
+		 * Choose a random enemy type and fill the room with only that type.
+		 * This is more to make each room feel like a different room.
+		 */
+		const enemyType = EnemyType[pickRandomElement(Object.keys(EnemyType))];
 
-	// 	for (let i = 0; i < 10; i++) {
-	// 		entities.push(EnemyFactory.createInstance(enemyType, sprites));
-	// 	}
+		for (let i = 0; i < 10; i++) {
+			entities.push(Factory.createInstance(enemyType, sprites));
+		}
 
-	// 	entities.push(this.player);
+		entities.push(this.player);
 
-	// 	return entities;
-	// }
+		return entities;
+	}
 
 	/**
 	 * @returns An array of objects for the player to interact with.
 	 */
 	generateObjects() {
 		const objects = [];
-
-		objects.push(
-			new Switch(
-				new Vector(Switch.WIDTH, Switch.HEIGHT),
-				new Vector(
-					getRandomPositiveInteger(
-						Room.LEFT_EDGE + Switch.WIDTH,
-						Room.RIGHT_EDGE - Switch.WIDTH * 2
-					),
-					getRandomPositiveInteger(
-						Room.TOP_EDGE + Switch.HEIGHT,
-						Room.BOTTOM_EDGE - Switch.HEIGHT * 2
-					)
-				),
-				this
-			),
-			new Pot(
-				new Vector(Pot.WIDTH, Pot.HEIGHT),
-				new Vector(
-					getRandomPositiveInteger(
-						Room.LEFT_EDGE + Pot.WIDTH,
-						Room.RIGHT_EDGE - Pot.WIDTH * 2
-					),
-					getRandomPositiveInteger(
-						Room.TOP_EDGE + Pot.HEIGHT,
-						Room.BOTTOM_EDGE - Pot.HEIGHT * 2
-					)
-				),
-			),
-		);
-		objects.push(...this.doorways);
 
 		return objects;
 	}

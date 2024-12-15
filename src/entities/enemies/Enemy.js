@@ -1,12 +1,12 @@
-import { getRandomPositiveInteger } from '../../../lib/';
+import { getRandomPositiveInteger } from '../../../lib/Random.js';
 import StateMachine from '../../../lib/StateMachine.js';
 import EnemyStateName from '../../enums/EnemyStateName.js';
 import SoundName from '../../enums/SoundName.js';
 import { sounds } from '../../globals.js';
 import Room from '../../objects/Room.js';
 import Tile from '../../objects/Tile.js';
-import EnemyIdlingState from '../../states/entity/enemy/EnemyIdlingState.js';
-import EnemyWalkingState from '../../states/entity/enemy/EnemyWalkingState.js';
+import EnemyIdlingState from '../../states/enemy/EnemyIdlingState.js';
+import EnemyWalkingState from '../../states/enemy/EnemyWalkingState.js';
 import GameEntity from '../GameEntity.js';
 import Heart from '../../objects/Heart.js';
 import Dungeon from '../../objects/Dungeon.js';
