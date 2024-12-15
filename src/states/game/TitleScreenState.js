@@ -49,7 +49,13 @@ export default class TitleScreenState extends State {
 		context.textBaseline = 'middle';
 		context.textAlign = 'center';
 		context.fillText('Holiday Hunt', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
-		context.font = '10px Daydream';
+		context.font = '7px Daydream';
+		context.fillText(
+			'collect all the items and avoid/kill the enemies to win!',
+			CANVAS_WIDTH / 2,
+			CANVAS_HEIGHT - 40
+		);
+		context.font = '7px Daydream';
 		context.fillText(
 			'press enter to begin',
 			CANVAS_WIDTH / 2,

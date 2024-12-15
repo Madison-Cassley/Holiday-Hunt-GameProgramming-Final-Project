@@ -29,7 +29,7 @@ export default class WeaponSelectState extends State {
 	}
 
 	exit() {
-		
+		sounds.stop(SoundName.Select);
 	}
 
 	update(dt) {
@@ -38,8 +38,10 @@ export default class WeaponSelectState extends State {
         // Navigate through weapon options
         if (input.isKeyPressed(Input.KEYS.ARROW_UP)) {
             this.selectedIndex = (this.selectedIndex - 1 + this.weapons.length) % this.weapons.length;
+            sounds.play(SoundName.Select);
         } else if (input.isKeyPressed(Input.KEYS.ARROW_DOWN)) {
             this.selectedIndex = (this.selectedIndex + 1) % this.weapons.length;
+            sounds.play(SoundName.Select);
         }
 
         // Select weapon and move to the next state

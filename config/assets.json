@@ -118,8 +118,21 @@
 		{
 			"name": "Victory",
 			"path": "./assets/sounds/Victory.wav",
-			"size": 5,
+			"size": 1,
 			"volume": 0.1
+		},
+		{
+			"name": "Selection",
+			"path": "./assets/sounds/Selection.wav",
+			"size": 1,
+			"volume": 0.1
+		},
+		{
+			"name": "Jolly",
+			"path": "./assets/sounds/Jolly.wav",
+			"size": 1,
+			"volume": 0.1,
+			"loop": true
 		}
 	]
 }

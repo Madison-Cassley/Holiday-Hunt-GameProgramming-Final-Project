@@ -62,11 +62,11 @@ Some things I would like to have but aren't 100% decided on/are not **_needed_**
 ## 🤖 State Diagrams
 
 #### Game State
-![Game State Diagram](./assets/images/GameStateDiagram.png)
+![Game State Diagram](./assets/images/Proposal/GameStateDiagram.png)
 #### Player State
-![Player State Diagram](./assets/images/PlayerStateDiagram.png)
+![Player State Diagram](./assets/images/Proposal/PlayerStateDiagram.png)
 #### Entity State
-![Entity State Diagram](./assets/images/EntityStateDiagram.png)
+![Entity State Diagram](./assets/images/Proposal/EntityStateDiagram.png)
 
 
 ## 🗺️ Class Diagram
@@ -75,7 +75,7 @@ Some things I would like to have but aren't 100% decided on/are not **_needed_**
 
 ## 🧵 Wireframes
 
-![WireFrames](./assets/images/WireFrames.png)
+![WireFrames](./assets/images/Proposal/WireFrames.png)
 
 ## 🎨 Assets
 
@@ -110,6 +110,8 @@ All sounds were taken from [freesound.org](https://freesound.org)
 -   [Collecting Item](https://freesound.org/people/Sirkoto51/sounds/346265/)
 - [Title Screen Music](https://freesound.org/people/milton./sounds/85209/)
 - [Victory](https://freesound.org/people/airmedia/sounds/349855/)
+- [Weapon Selection](https://freesound.org/people/jeckkech/sounds/391663/)
+- [Background Music](https://freesound.org/people/Setuniman/sounds/207637/)
 
 ### 📚 References
 

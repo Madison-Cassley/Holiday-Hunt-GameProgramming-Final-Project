@@ -1,9 +1,9 @@
 import State from "../../../lib/State.js";
-import State from '../../../lib/State.js';
+import Debug from '../../../lib/Debug.js';
 import Player from '../../entities/Player.js';
 import GameStateName from '../../enums/GameStateName.js';
 import SoundName from '../../enums/SoundName.js';
-import { debug, sounds, stateMachine, timer } from '../../globals.js';
+import {sounds, stateMachine, timer, debug } from '../../globals.js';
 import Dungeon from '../../objects/Dungeon.js';
 import UserInterface from '../../services/UserInterface.js';
 
@@ -19,11 +19,11 @@ export default class PlayState extends State {
 	enter() {
 		this.player.reset();
 		this.dungeon = new Dungeon(this.player);
-		sounds.play(SoundName.Music);
+		sounds.play(SoundName.Jolly);
 	}
 
 	update(dt) {
-		debug.update();
+		this.debug.update();
 		this.dungeon.update(dt);
 		timer.update(dt);
 
@@ -33,5 +33,10 @@ export default class PlayState extends State {
 				toState: stateMachine.states[GameStateName.GameOver],
 			});
 		}
+	}
+
+	render() {
+		this.dungeon.render();
+		this.userInterface.render();
 	}
 }

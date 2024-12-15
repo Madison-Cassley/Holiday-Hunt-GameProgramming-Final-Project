@@ -130,19 +130,7 @@ export default class Player extends GameEntity {
 		const stateMachine = new StateMachine();
 
 		stateMachine.add(PlayerStateName.Walking, new PlayerWalkingState(this));
-		stateMachine.add(
-			PlayerStateName.SwordSwinging,
-			new PlayerSwordSwingingState(this)
-		);
 		stateMachine.add(PlayerStateName.Idle, new PlayerIdlingState(this));
-		stateMachine.add(PlayerStateName.Carrying, new PlayerCarryingState(this));
-		stateMachine.add(
-			PlayerStateName.Lifting, 
-			new PlayerLiftingState(this)
-		);
-		stateMachine.add(PlayerStateName.CarryIdle, new PlayerIdleCarryState(this));
-		stateMachine.add(PlayerStateName.Throwing, new PlayerThrowingState(this));
-
 		stateMachine.change(PlayerStateName.Idle);
 
 		return stateMachine;
