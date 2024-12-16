@@ -18,7 +18,6 @@ export default class PlayerAttackingState extends State {
 		super();
 
 		this.player = player;
-        this.weapon = player.weapon;
 
 		this.animation = {
 			[Direction.Up]: new Animation([12,13,14,15,16,17], 0.1, 1),
@@ -30,8 +29,8 @@ export default class PlayerAttackingState extends State {
 
     enter() {
 		sounds.play(SoundName.Weapon);
-        if(this.weapon === 'Sword'){
-            this.player.positionOffset = { x: 0, y: 0 };
+        if(this.player.weapon === 'Sword'){
+            //this.player.positionOffset = { x: 0, y: 0 };
 		    this.player.sprites = this.player.swordSwingingSprites;
 		    this.player.currentAnimation = this.animation[this.player.direction];
         }
@@ -40,7 +39,6 @@ export default class PlayerAttackingState extends State {
     exit() {
 		this.player.weaponHitbox.set(0, 0, 0, 0);
 	}
-
     update() {
 		// Idle once one sword swing animation cycle has been played.
 		if (this.player.currentAnimation.isDone()) {

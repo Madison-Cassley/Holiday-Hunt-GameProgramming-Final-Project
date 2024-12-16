@@ -157,9 +157,9 @@ export default class Room {
 				return;
 			}
 
-			// if (entity.didCollideWithEntity(this.player.swordHitbox)) {
-			// 	entity.receiveDamage(this.player.damage);
-			// }
+			if (entity.didCollideWithEntity(this.player.weaponHitbox)) {
+				entity.receiveDamage(this.player.damage);
+			}
 
 			if (
 				!entity.isDead &&

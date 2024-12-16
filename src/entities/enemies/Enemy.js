@@ -39,7 +39,7 @@ export default class Enemy extends GameEntity {
 
 	receiveDamage(damage) {
 		this.health -= damage;
-		sounds.play(SoundName.HitEnemy);
+		sounds.play(SoundName.EnemyDeath);
 		const heartDropChance = 0.5;
 
 		if(Math.random() < heartDropChance && !this.isDead){

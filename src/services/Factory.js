@@ -1,6 +1,7 @@
 import EnemyType from "../enums/EnemyType.js";
 import Snowman from "../entities/enemies/Snowman.js";
 import MintBlob from "../entities/enemies/MintBlob.js";
+import Wolf from "../entities/enemies/Wolf.js";
 
 /**
  * Encapsulates all definitions for instantiating new enemies.
@@ -17,6 +18,8 @@ export default class Factory {
 				return new Snowman(sprites);
 			case EnemyType.MintBlob:
 				return new MintBlob(sprites);
+			case EnemyType.Wolf:
+				return new Wolf(sprites);
 		}
 	}
 }
