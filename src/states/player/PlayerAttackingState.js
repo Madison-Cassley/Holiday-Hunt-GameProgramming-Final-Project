@@ -134,4 +134,36 @@ export default class PlayerAttackingState extends State {
 
 		this.player.weaponHitbox.set(hitboxX, hitboxY, hitboxWidth, hitboxHeight);
 	}
+
+	setBowHitbox() {
+		let hitboxX, hitboxY, hitboxWidth, hitboxHeight;
+
+		// The magic numbers here are to adjust the hitbox offsets to make it line up with the sword animation.
+		if (this.player.direction === Direction.Left) {
+			hitboxWidth = this.player.dimensions.x / 2;
+			hitboxHeight = this.player.dimensions.x;
+			hitboxX = this.player.position.x - hitboxWidth;
+			hitboxY = this.player.position.y + this.player.dimensions.y / 2;
+		}
+		else if (this.player.direction === Direction.Right) {
+			hitboxWidth = this.player.dimensions.x / 2;
+			hitboxHeight = this.player.dimensions.x;
+			hitboxX = this.player.position.x + this.player.dimensions.x;
+			hitboxY = this.player.position.y + this.player.dimensions.y / 2;
+		}
+		else if (this.player.direction === Direction.Up) {
+			hitboxWidth = this.player.dimensions.x;
+			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxX = this.player.position.x;
+			hitboxY = this.player.position.y;
+		}
+		else {
+			hitboxWidth = this.player.dimensions.x;
+			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxX = this.player.position.x;
+			hitboxY = this.player.position.y + this.player.dimensions.y + 4;
+		}
+
+		this.player.weaponHitbox.set(hitboxX, hitboxY, hitboxWidth, hitboxHeight);
+	}
 }
