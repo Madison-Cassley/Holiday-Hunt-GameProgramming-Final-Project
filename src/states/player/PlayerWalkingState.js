@@ -24,8 +24,8 @@ export default class PlayerWalkingState extends State {
 		this.animation = {
 			[Direction.Up]: new Animation([16, 17, 18, 19,20,21,22,23], 0.1),
 			[Direction.Down]: new Animation([8, 9, 10, 11,12,13,14,15], 0.1),
-			[Direction.Left]: new Animation([0, 1, 2, 3,4,5,6,7], 0.1),
-			[Direction.Right]: new Animation([24, 25, 26, 27,28,29,30,31], 0.1),
+			[Direction.Left]: new Animation([24, 25, 26, 27,28,29,30,31], 0.1),
+			[Direction.Right]: new Animation([0, 1, 2, 3,4,5,6,7], 0.1),
 		};
 	}
 
@@ -42,7 +42,7 @@ export default class PlayerWalkingState extends State {
 	handleMovement(dt) {
 		this.player.currentAnimation = this.animation[this.player.direction];
 
-		if (input.isKeyPressed(Input.KEYS.S)) {
+		if (input.isKeyHeld(Input.KEYS.S)) {
 			this.player.direction = Direction.Down;
 			this.player.position.y += this.player.speed * dt;
 
@@ -53,7 +53,7 @@ export default class PlayerWalkingState extends State {
 				this.player.position.y =
 					Room.BOTTOM_EDGE - this.player.dimensions.y;
 			}
-		} else if (input.isKeyPressed(Input.KEYS.D)) {
+		} else if (input.isKeyHeld(Input.KEYS.D)) {
 			this.player.direction = Direction.Right;
 			this.player.position.x += this.player.speed * dt;
 
@@ -64,7 +64,7 @@ export default class PlayerWalkingState extends State {
 				this.player.position.x =
 					Room.RIGHT_EDGE - this.player.dimensions.x;
 			}
-		} else if (input.isKeyPressed(Input.KEYS.W)) {
+		} else if (input.isKeyHeld(Input.KEYS.W)) {
 			this.player.direction = Direction.Up;
 			this.player.position.y -= this.player.speed * dt;
 
@@ -75,7 +75,7 @@ export default class PlayerWalkingState extends State {
 				this.player.position.y =
 					Room.TOP_EDGE - this.player.dimensions.y;
 			}
-		} else if (input.isKeyPressed(Input.KEYS.A)) {
+		} else if (input.isKeyHeld(Input.KEYS.A)) {
 			this.player.direction = Direction.Left;
 			this.player.position.x -= this.player.speed * dt;
 
@@ -89,7 +89,7 @@ export default class PlayerWalkingState extends State {
 
 	handleSwordSwing() {
 		if (input.isKeyPressed(Input.KEYS.SPACE)) {
-			this.player.changeState(PlayerStateName.SwordSwinging);
+			this.player.changeState(PlayerStateName.WeaponSwinging);
 		}
 	}
 

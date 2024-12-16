@@ -13,6 +13,7 @@ import {
 	stateMachine,
 	timer,
 } from '../../globals.js';
+import Player from '../../entities/Player.js'
 
 export default class WeaponSelectState extends State {
 	/**

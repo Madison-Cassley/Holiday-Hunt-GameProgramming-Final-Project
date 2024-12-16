@@ -2,7 +2,7 @@ const PlayerStateName = {
 	Idle: 'idle',
 	CarryIdle: 'carryIdle',
 	Walking: 'walking',
-	SwordSwinging: 'sword-swinging',
+	WeaponSwinging: 'weapon-swinging',
 	Carrying: 'carrying',
 	Lifting: 'lifting',
 	Throwing: 'throwing'

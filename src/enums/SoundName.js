@@ -6,6 +6,7 @@ const SoundName = {
 	Victory: 'Victory',
 	Select: 'Selection',
 	Jolly: 'Jolly',
+	Weapon: 'weapon',
 };
 
 export default SoundName;

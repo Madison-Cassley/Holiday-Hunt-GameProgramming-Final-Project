@@ -157,9 +157,9 @@ export default class Room {
 				return;
 			}
 
-			if (entity.didCollideWithEntity(this.player.swordHitbox)) {
-				entity.receiveDamage(this.player.damage);
-			}
+			// if (entity.didCollideWithEntity(this.player.swordHitbox)) {
+			// 	entity.receiveDamage(this.player.damage);
+			// }
 
 			if (
 				!entity.isDead &&
@@ -176,43 +176,6 @@ export default class Room {
 		this.objects.forEach((object) => {
 			object.update(dt);
 
-			//Pot lift + checks
-			if(object.didCollideWithEntity(this.player.potHitbox) && this.player.stateMachine.currentState instanceof PlayerLiftingState && !(object instanceof Switch)){
-				timer.tweenAsync(object.position, {x: this.player.position.x +2, y: this.player.position.y -5}, 0.3, Easing.linear)
-				.then(() => {
-					object.isSolid = false;
-				});
-				this.player.pot = object;
-			}
-			
-			//Pot follows player
-			if(!object.isSolid && this.player.stateMachine.currentState instanceof PlayerCarryingState){
-				object.position.x = this.player.position.x +2;
-				object.position.y = this.player.position.y -5;
-			}
-
-			const SPEED = 2;
-			//Pot throw SPEEDS CAN BE CONSTANT (SHOULD BE IN MY CASE IM LAZY)
-			if(this.player.stateMachine.currentState instanceof PlayerThrowingState && object instanceof Pot){
-				if(this.player.direction === Direction.Up){
-					object.position.y-=SPEED;
-				}else if(this.player.direction === Direction.Down){
-					object.position.y+=SPEED;
-				}else if(this.player.direction === Direction.Right){
-					object.position.x+=SPEED;
-				}else{
-					object.position.x-=SPEED;
-				}
-				
-
-				if(object.position.x >= Room.RIGHT_EDGE || object.position.x <= Room.LEFT_EDGE 
-					|| object.position.y <= Room.TOP_EDGE || object.position.y >= Room.BOTTOM_EDGE){
-
-						object.onCollision(null);
-						this.player.pot = null;
-
-				}
-			}
 		});
 
 		
@@ -367,6 +330,8 @@ export default class Room {
 	generateObjects() {
 		const objects = [];
 
+		objects.push(...this.doorways);
+		
 		return objects;
 	}
 

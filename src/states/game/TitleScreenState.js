@@ -53,7 +53,7 @@ export default class TitleScreenState extends State {
 		context.fillText(
 			'collect all the items and avoid/kill the enemies to win!',
 			CANVAS_WIDTH / 2,
-			CANVAS_HEIGHT - 40
+			CANVAS_HEIGHT - 20
 		);
 		context.font = '7px Daydream';
 		context.fillText(

@@ -9,44 +9,44 @@
 		{
 			"name": "room",
 			"path": "./assets/images/room.png",
-			"width": 320,
-			"height": 320
+			"width": 302,
+			"height": 208
 		},
 		{
 			"name": "walk",
 			"path": "./assets/images/Player/walk.png",
 			"width": 640,
-			"height": 240
+			"height": 320
 		},
 		{
 			"name": "spear",
 			"path": "./assets/images/Player/spear.png",
 			"width": 480,
-			"height": 240
+			"height": 320
 		},
 		{
 			"name": "idle",
 			"path": "./assets/images/Player/idle.png",
 			"width": 320,
-			"height": 240
+			"height": 320
 		},
 		{
 			"name": "sword",
 			"path": "./assets/images/Player/sword.png",
 			"width": 480,
-			"height": 240
+			"height": 320
 		},
         {
 			"name": "bow",
 			"path": "./assets/images/Player/bow.png",
 			"width": 480,
-			"height": 240
+			"height": 320
 		},
         {
 			"name": "crossbow",
 			"path": "./assets/images/Player/crossbow.png",
 			"width": 480,
-			"height": 240
+			"height": 320
 		},
         {
 			"name": "hurt",
@@ -133,6 +133,12 @@
 			"size": 1,
 			"volume": 0.1,
 			"loop": true
+		},
+		{
+			"name": "weapon",
+			"path": "./assets/sounds/weapon.wav",
+			"size": 1,
+			"volume": 0.1
 		}
 	]
 }

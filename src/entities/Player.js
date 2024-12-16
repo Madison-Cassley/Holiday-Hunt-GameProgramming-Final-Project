@@ -10,23 +10,23 @@ import Sprite from '../../lib/Sprite.js';
 import Room from '../objects/Room.js';
 import Direction from '../enums/Direction.js';
 import SoundName from '../enums/SoundName.js';
+import WeaponSelectState from '../states/game/WeaponSelectState.js';
+import PlayerAttackingState from '../states/player/PlayerAttackingState.js';
 
 export default class Player extends GameEntity {
 	static WIDTH = 16; //32 by 32, HitBox
-	static HEIGHT = 44;
-	static WALKING_SPRITE_WIDTH = 16; //*5 to get next one - 80
-	static WALKING_SPRITE_HEIGHT = 16; //*5 to get next one  - 80
-	static SWORD_SWINGING_SPRITE_WIDTH = 32; //TODO 
-	static SWORD_SWINGING_SPRITE_HEIGHT = 32; //TODO 
+	static HEIGHT = 16;
+	static WEAPON = null;
+	static WALKING_SPRITE_WIDTH = 80; 
+	static WALKING_SPRITE_HEIGHT = 80; 
+	static SWORD_SWINGING_SPRITE_WIDTH = 80; 
+	static SWORD_SWINGING_SPRITE_HEIGHT = 80; 
 	static INVULNERABLE_DURATION = 1.5; 
 	static INVULNERABLE_FLASH_INTERVAL = 0.1;
 	static MAX_SPEED = 500;
     static NORMAL_SPEED = 100;
-	static MAX_HEALTH = 6; //TODO 
-	static CARRYING_SPRITE_WIDTH = 16; //TODO 
-	static CARRYING_SPRITE_HEIGHT = 32; //TODO 
-	static LIFTING_SPRITE_WIDTH = 16; //TODO 
-	static LIFTING_SPRITE_HEIGHT = 32; //TODO 
+	static MAX_HEALTH = 6;  
+	
 
 
 	/**
@@ -42,18 +42,24 @@ export default class Player extends GameEntity {
 			Player.WALKING_SPRITE_WIDTH,
 			Player.WALKING_SPRITE_HEIGHT
 		);
+		this.swordSwingingSprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.PlayerSword),
+			Player.SWORD_SWINGING_SPRITE_WIDTH,
+			Player.SWORD_SWINGING_SPRITE_HEIGHT
+		);
 		this.sprites = this.walkingSprites;
 
 		/**
 		 * Since the regular sprite and sword-swinging sprite are different dimensions,
 		 * we need a position offset to make it look like one smooth animation when rendering.
 		 */
-		this.positionOffset = { x: 0, y: 0 };
+		this.positionOffset = { x: -32, y: -26 };
 
 		/**
 		 * Start the sword's hitbox as nothing for now. Later, in the
 		 * PlayerSwordSwingingState, we'll define the actual dimensions.
 		 */
+		this.weaponHitbox = new Hitbox(0, 0, 0, 0, 'blue');
 
 		/**
 		 * We don't want the hitbox for the player to be the size of the
@@ -77,6 +83,7 @@ export default class Player extends GameEntity {
 		this.alpha = 1;
 		this.invulnerabilityTimer = null;
 		this.stateMachine = this.initializeStateMachine();
+		this.weapon = null;
 	}
 
 	render() {
@@ -89,7 +96,7 @@ export default class Player extends GameEntity {
 		context.restore();
 
 		if (DEBUG) {
-			this.swordHitbox.render(context);
+			this.weaponHitbox.render(context);
 		}
 	}
 
@@ -110,6 +117,7 @@ export default class Player extends GameEntity {
 
 		stateMachine.add(PlayerStateName.Walking, new PlayerWalkingState(this));
 		stateMachine.add(PlayerStateName.Idle, new PlayerIdlingState(this));
+		stateMachine.add(PlayerStateName.WeaponSwinging ,new PlayerAttackingState(this))
 		stateMachine.change(PlayerStateName.Idle);
 
 		return stateMachine;
@@ -126,7 +134,6 @@ export default class Player extends GameEntity {
 
 	receiveDamage(damage) {
 		this.health -= damage;
-		sounds.play(SoundName.HitPlayer);
 	}
 
 	becomeInvulnerable() {

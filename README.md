@@ -29,7 +29,6 @@ The player will move using `W,A,S,D` on their keyboards and will simply have to 
 Some things I would like to have but aren't 100% decided on/are not **_needed_** and are based on how much time I have:
 
 * Teacher character's in every other room saying encouraging things/jokes/puns (interactable with `Enter`)
-* Background music
 * Different level difficulties (more objects to collect + more enemies in harder modes)
 * Easter Egg of my friend as an elf
 * Snowfalling animation (if outside)
@@ -105,13 +104,14 @@ For fonts I wanted a christmas-y one for the titles. Also simpler but cute pixel
 
 All sounds were taken from [freesound.org](https://freesound.org) 
 
--   [Game Over](https://freesound.org/people/Yoshicakes77/sounds/703542/)
--   [Enemy death](https://freesound.org/people/AUDACITIER/sounds/632240/)
--   [Collecting Item](https://freesound.org/people/Sirkoto51/sounds/346265/)
+- [Game Over](https://freesound.org/people/Yoshicakes77/sounds/703542/)
+- [Enemy death](https://freesound.org/people/AUDACITIER/sounds/632240/)
+- [Collecting Item](https://freesound.org/people/Sirkoto51/sounds/346265/)
 - [Title Screen Music](https://freesound.org/people/milton./sounds/85209/)
 - [Victory](https://freesound.org/people/airmedia/sounds/349855/)
 - [Weapon Selection](https://freesound.org/people/jeckkech/sounds/391663/)
 - [Background Music](https://freesound.org/people/Setuniman/sounds/207637/)
+- [Weapon Swing](https://freesound.org/people/Yap_Audio_Production/sounds/219004/)
 
 ### 📚 References
 

@@ -20,8 +20,8 @@ export default class PlayerIdlingState extends State {
 		this.animation = {
 			[Direction.Up]: new Animation([16], 1),
 			[Direction.Down]: new Animation([8], 1),
-			[Direction.Left]: new Animation([0], 1),
-			[Direction.Right]: new Animation([24], 1),
+			[Direction.Left]: new Animation([24], 1),
+			[Direction.Right]: new Animation([0], 1),
 		};
 	}
 
@@ -32,28 +32,28 @@ export default class PlayerIdlingState extends State {
 
 	update() {
 		this.checkForMovement();
-		this.checkForSwordSwing();
+		this.checkForWeaponSwing();
 	}
 
 	checkForMovement() {
-		if (input.isKeyPressed(Input.KEYS.S)) {
+		if (input.isKeyHeld(Input.KEYS.S)) {
 			this.player.direction = Direction.Down;
 			this.player.changeState(PlayerStateName.Walking);
-		} else if (input.isKeyPressed(Input.KEYS.D)) {
+		} else if (input.isKeyHeld(Input.KEYS.D)) {
 			this.player.direction = Direction.Right;
 			this.player.changeState(PlayerStateName.Walking);
-		} else if (input.isKeyPressed(Input.KEYS.W)) {
+		} else if (input.isKeyHeld(Input.KEYS.W)) {
 			this.player.direction = Direction.Up;
 			this.player.changeState(PlayerStateName.Walking);
-		} else if (input.isKeyPressed(Input.KEYS.A)) {
+		} else if (input.isKeyHeld(Input.KEYS.A)) {
 			this.player.direction = Direction.Left;
 			this.player.changeState(PlayerStateName.Walking);
 		}
 	}
 
-	checkForSwordSwing() {
+	checkForWeaponSwing() {
 		if (input.isKeyPressed(Input.KEYS.SPACE)) {
-			this.player.changeState(PlayerStateName.SwordSwinging);
+			this.player.changeState(PlayerStateName.WeaponSwinging);
 		}
 	}
 }
