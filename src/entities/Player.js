@@ -29,8 +29,8 @@ export default class Player extends GameEntity {
 	static CRBOW_SHOOT_SPRITE_HEIGHT = 80;
 	static INVULNERABLE_DURATION = 1.5; 
 	static INVULNERABLE_FLASH_INTERVAL = 0.1;
-	static MAX_SPEED = 500;
-    static NORMAL_SPEED = 100;
+	static MAX_SPEED = 200;
+    static NORMAL_SPEED = 80;
 	static MAX_HEALTH = 6;  
 	
 
@@ -121,11 +121,15 @@ export default class Player extends GameEntity {
 		}
 	}
 
+
+
+
 	reset() {
 		this.position.x = Room.CENTER_X - Player.WIDTH / 2;
 		this.position.y = Room.CENTER_Y - Player.HEIGHT / 2;
 		this.health = Player.MAX_HEALTH;
 		this.isDead = false;
+		this.speed = Player.NORMAL_SPEED;
 		this.isInvulnerable = false;
 		this.alpha = 1;
 		this.invulnerabilityTimer?.clear();
@@ -150,6 +154,15 @@ export default class Player extends GameEntity {
 		//If health is now over max health, bring it back to max health (can't heal more than max)
 		if(this.health > Player.MAX_HEALTH){
 			this.health = Player.MAX_HEALTH;
+		}
+	}
+
+	speedUp(speedGain){
+		this.speed += speedGain;
+
+		//If speed is now over max speed, bring it back to max speed
+		if(this.speed > Player.MAX_SPEED){
+			this.speed = Player.MAX_SPEED;
 		}
 	}
 

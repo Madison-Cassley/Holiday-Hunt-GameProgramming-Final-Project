@@ -11,6 +11,7 @@ export default class Heart extends GameObject {
     static FULL_HEART = 4;
     static HEALTH_GAIN = 2;
 
+
     /**
      * A heart that the player can pick up to restore health.
      *
