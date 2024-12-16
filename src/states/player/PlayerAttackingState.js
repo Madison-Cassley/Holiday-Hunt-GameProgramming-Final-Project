@@ -64,7 +64,13 @@ export default class PlayerAttackingState extends State {
 			this.setSwordHitbox();
         } else if (this.player.currentAnimation.isHalfwayDone() && this.player.weapon === 'Spear'){
             this.setSpearHitbox();
-        }
+        } else if (this.player.currentAnimation.getCurrentFrame() === 4 
+			|| this.player.currentAnimation.getCurrentFrame() === 9
+			|| this.player.currentAnimation.getCurrentFrame() === 15
+			|| this.player.currentAnimation.getCurrentFrame() === 22
+			&& this.player.weapon === 'Bow'){
+				this.setBowHitbox();
+		}
         
 	}
 
@@ -138,30 +144,30 @@ export default class PlayerAttackingState extends State {
 	setBowHitbox() {
 		let hitboxX, hitboxY, hitboxWidth, hitboxHeight;
 
-		// The magic numbers here are to adjust the hitbox offsets to make it line up with the sword animation.
+		// The magic numbers here are to adjust the hitbox offsets to make it line up the arrow in the sprite
 		if (this.player.direction === Direction.Left) {
 			hitboxWidth = this.player.dimensions.x / 2;
-			hitboxHeight = this.player.dimensions.x;
-			hitboxX = this.player.position.x - hitboxWidth;
-			hitboxY = this.player.position.y + this.player.dimensions.y / 2;
+			hitboxHeight = this.player.dimensions.x /2;
+			hitboxX = this.player.position.x - 30;
+			hitboxY = this.player.position.y + 10;
 		}
 		else if (this.player.direction === Direction.Right) {
 			hitboxWidth = this.player.dimensions.x / 2;
-			hitboxHeight = this.player.dimensions.x;
-			hitboxX = this.player.position.x + this.player.dimensions.x;
-			hitboxY = this.player.position.y + this.player.dimensions.y / 2;
+			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxX = this.player.position.x + 35;
+			hitboxY = this.player.position.y + 10;
 		}
 		else if (this.player.direction === Direction.Up) {
-			hitboxWidth = this.player.dimensions.x;
+			hitboxWidth = this.player.dimensions.x / 2;
 			hitboxHeight = this.player.dimensions.x / 2;
-			hitboxX = this.player.position.x;
-			hitboxY = this.player.position.y;
+			hitboxX = this.player.position.x + 3;
+			hitboxY = this.player.position.y - 10;
 		}
-		else {
-			hitboxWidth = this.player.dimensions.x;
+		else{
+			hitboxWidth = this.player.dimensions.x / 2;
 			hitboxHeight = this.player.dimensions.x / 2;
-			hitboxX = this.player.position.x;
-			hitboxY = this.player.position.y + this.player.dimensions.y + 4;
+			hitboxX = this.player.position.x + 5;
+			hitboxY = this.player.position.y + this.player.dimensions.y + 15;
 		}
 
 		this.player.weaponHitbox.set(hitboxX, hitboxY, hitboxWidth, hitboxHeight);
