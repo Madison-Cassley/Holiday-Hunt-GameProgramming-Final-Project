@@ -2,6 +2,9 @@ import EnemyType from "../enums/EnemyType.js";
 import Snowman from "../entities/enemies/Snowman.js";
 import MintBlob from "../entities/enemies/MintBlob.js";
 import Wolf from "../entities/enemies/Wolf.js";
+import Sprite from "../../lib/Sprite.js";
+import ImageName from "../enums/ImageName.js";
+import {images} from "../globals.js"
 
 /**
  * Encapsulates all definitions for instantiating new enemies.
@@ -18,8 +21,13 @@ export default class Factory {
 				return new Snowman(sprites);
 			case EnemyType.MintBlob:
 				return new MintBlob(sprites);
-			case EnemyType.Wolf:
-				return new Wolf(sprites);
+			// case EnemyType.Wolf:
+			// 	sprites = Sprite.generateSpritesFromSpriteSheet(
+			// 		images.get(ImageName.WolfWalk),
+			// 		Wolf.WOLF_SPRITE_WIDTH,
+			// 		Wolf.WOLF_SPRITE_WIDTH
+			// 	)
+			// 	return new Wolf(sprites);
 		}
 	}
 }

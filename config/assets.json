@@ -77,6 +77,18 @@
 			"path": "./assets/images/Christmas_Stuff.png",
 			"width": 128,
 			"height": 128
+		},
+		{
+			"name": "Wolf_Idle",
+			"path": "./assets/images/Enemies/Wolf_Idle.png",
+			"width": 96,
+			"height": 48
+		},
+		{
+			"name": "Wolf_walk",
+			"path": "./assets/images/Enemies/Wolf_walk.png",
+			"width": 336,
+			"height": 96
 		}
 	],
 	"fonts": [

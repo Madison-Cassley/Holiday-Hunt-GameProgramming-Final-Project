@@ -61,7 +61,9 @@ export default class PlayerAttackingState extends State {
 		 * animation started which visually doesn't really make sense.
 		 */
 		if (this.player.currentAnimation.isHalfwayDone() && this.player.weapon === 'Sword') {
-			this.setWeaponHitbox();
+			this.setSwordHitbox();
+        } else if (this.player.currentAnimation.isHalfwayDone() && this.player.weapon === 'Spear'){
+            this.setSpearHitbox();
         }
         
 	}
@@ -69,7 +71,7 @@ export default class PlayerAttackingState extends State {
     /**
 	 * Creates a hitbox based the player's position and direction.
 	 */
-	setWeaponHitbox() {
+	setSwordHitbox() {
 		let hitboxX, hitboxY, hitboxWidth, hitboxHeight;
 
 		// The magic numbers here are to adjust the hitbox offsets to make it line up with the sword animation.
@@ -96,6 +98,38 @@ export default class PlayerAttackingState extends State {
 			hitboxHeight = this.player.dimensions.x / 2;
 			hitboxX = this.player.position.x;
 			hitboxY = this.player.position.y + this.player.dimensions.y + 4;
+		}
+
+		this.player.weaponHitbox.set(hitboxX, hitboxY, hitboxWidth, hitboxHeight);
+	}
+
+    setSpearHitbox() {
+		let hitboxX, hitboxY, hitboxWidth, hitboxHeight;
+
+		// The magic numbers here are to adjust the hitbox offsets to make it line up with the spear length
+		if (this.player.direction === Direction.Left) {
+			hitboxWidth = 8;
+			hitboxHeight = 8;
+			hitboxX = this.player.position.x - 15;
+			hitboxY = this.player.position.y + 13;
+		}
+		else if (this.player.direction === Direction.Right) {
+			hitboxWidth = this.player.dimensions.x / 2;
+			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxX = this.player.position.x + 22;
+			hitboxY = this.player.position.y + 13;
+		}
+		else if (this.player.direction === Direction.Up) {
+			hitboxWidth = this.player.dimensions.x /2;
+			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxX = this.player.position.x + 3;
+			hitboxY = this.player.position.y - 5;
+		}
+		else {
+			hitboxWidth = this.player.dimensions.x / 2;
+			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxX = this.player.position.x + 3;
+			hitboxY = this.player.position.y + this.player.dimensions.y + 13;
 		}
 
 		this.player.weaponHitbox.set(hitboxX, hitboxY, hitboxWidth, hitboxHeight);

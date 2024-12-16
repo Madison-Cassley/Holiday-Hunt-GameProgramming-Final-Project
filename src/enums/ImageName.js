@@ -1,7 +1,8 @@
 const ImageName = {
 	Background: 'background',
 	Enemies: 'enemies',
-    Wolf: 'wolf',
+    WolfIdle: 'Wolf_Idle',
+	WolfWalk: 'Wolf_walk',
 	Hearts: 'hearts_speed',
 	PlayerSword: 'sword',
 	PlayerWalk: 'walk',
