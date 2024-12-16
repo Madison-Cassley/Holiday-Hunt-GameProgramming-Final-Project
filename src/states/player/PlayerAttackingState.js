@@ -70,6 +70,12 @@ export default class PlayerAttackingState extends State {
 			|| this.player.currentAnimation.getCurrentFrame() === 22
 			&& this.player.weapon === 'Bow'){
 				this.setBowHitbox();
+		} else if(this.player.currentAnimation.getCurrentFrame() === 4 
+			|| this.player.currentAnimation.getCurrentFrame() === 9
+			|| this.player.currentAnimation.getCurrentFrame() === 15
+			|| this.player.currentAnimation.getCurrentFrame() === 22
+			&& this.player.weapon === 'Crossbow') {
+				this.setCrossbowHitbox();
 		}
         
 	}
@@ -146,26 +152,58 @@ export default class PlayerAttackingState extends State {
 
 		// The magic numbers here are to adjust the hitbox offsets to make it line up the arrow in the sprite
 		if (this.player.direction === Direction.Left) {
-			hitboxWidth = this.player.dimensions.x / 2;
+			hitboxWidth = 25;
 			hitboxHeight = this.player.dimensions.x /2;
 			hitboxX = this.player.position.x - 30;
 			hitboxY = this.player.position.y + 10;
 		}
 		else if (this.player.direction === Direction.Right) {
-			hitboxWidth = this.player.dimensions.x / 2;
+			hitboxWidth = 25;
 			hitboxHeight = this.player.dimensions.x / 2;
-			hitboxX = this.player.position.x + 35;
+			hitboxX = this.player.position.x + 20;
 			hitboxY = this.player.position.y + 10;
 		}
 		else if (this.player.direction === Direction.Up) {
 			hitboxWidth = this.player.dimensions.x / 2;
-			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxHeight = this.player.dimensions.x + 2;
 			hitboxX = this.player.position.x + 3;
-			hitboxY = this.player.position.y - 10;
+			hitboxY = this.player.position.y - 15;
 		}
 		else{
 			hitboxWidth = this.player.dimensions.x / 2;
-			hitboxHeight = this.player.dimensions.x / 2;
+			hitboxHeight = this.player.dimensions.x + 2;
+			hitboxX = this.player.position.x + 5;
+			hitboxY = this.player.position.y + this.player.dimensions.y + 8;
+		}
+
+		this.player.weaponHitbox.set(hitboxX, hitboxY, hitboxWidth, hitboxHeight);
+	}
+
+	setCrossbowHitbox() {
+		let hitboxX, hitboxY, hitboxWidth, hitboxHeight;
+
+		// The magic numbers here are to adjust the hitbox offsets to make it line up the arrow in the sprite
+		if (this.player.direction === Direction.Left) {
+			hitboxWidth = 16;
+			hitboxHeight = 10;
+			hitboxX = this.player.position.x - 20;
+			hitboxY = this.player.position.y + 10;
+		}
+		else if (this.player.direction === Direction.Right) {
+			hitboxWidth = 0;
+			hitboxHeight = 0;
+			hitboxX = this.player.position.x + 20;
+			hitboxY = this.player.position.y + 10;
+		}
+		else if (this.player.direction === Direction.Up) {
+			hitboxWidth = this.player.dimensions.x;
+			hitboxHeight = 0;
+			hitboxX = this.player.position.x + 3;
+			hitboxY = this.player.position.y - 3;
+		}
+		else{
+			hitboxWidth = this.player.dimensions.x;
+			hitboxHeight = 10;
 			hitboxX = this.player.position.x + 5;
 			hitboxY = this.player.position.y + this.player.dimensions.y + 15;
 		}
