@@ -33,6 +33,15 @@ export default class PlayerAttackingState extends State {
             //this.player.positionOffset = { x: 0, y: 0 };
 		    this.player.sprites = this.player.swordSwingingSprites;
 		    this.player.currentAnimation = this.animation[this.player.direction];
+        } else if(this.player.weapon === 'Spear'){
+            this.player.sprites = this.player.spearStabbingSprites;
+            this.player.currentAnimation = this.animation[this.player.direction];
+        } else if(this.player.weapon === 'Bow'){
+            this.player.sprites = this.player.bowShootingSprites;
+            this.player.currentAnimation = this.animation[this.player.direction];
+        } else{
+            this.player.sprites = this.player.crossbowShootingSprites;
+            this.player.currentAnimation = this.animation[this.player.direction];
         }
 	}
 
@@ -51,7 +60,7 @@ export default class PlayerAttackingState extends State {
 		 * Otherwise, it will look like the enemy died as soon as the
 		 * animation started which visually doesn't really make sense.
 		 */
-		if (this.player.currentAnimation.isHalfwayDone()) {
+		if (this.player.currentAnimation.isHalfwayDone() && this.player.weapon === 'Sword') {
 			this.setWeaponHitbox();
         }
         

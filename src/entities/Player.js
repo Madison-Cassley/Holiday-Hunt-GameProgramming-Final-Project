@@ -21,6 +21,12 @@ export default class Player extends GameEntity {
 	static WALKING_SPRITE_HEIGHT = 80; 
 	static SWORD_SWINGING_SPRITE_WIDTH = 80; 
 	static SWORD_SWINGING_SPRITE_HEIGHT = 80; 
+	static SPEAR_STAB_SPRITE_WIDTH = 80;
+	static SPEAR_STAB_SPRITE_HEIGHT = 80;
+	static BOW_SHOOT_SPRITE_WIDTH = 80;
+	static BOW_SHOOT_SPRITE_HEIGHT = 80;
+	static CRBOW_SHOOT_SPRITE_WIDTH = 80;
+	static CRBOW_SHOOT_SPRITE_HEIGHT = 80;
 	static INVULNERABLE_DURATION = 1.5; 
 	static INVULNERABLE_FLASH_INTERVAL = 0.1;
 	static MAX_SPEED = 500;
@@ -47,6 +53,21 @@ export default class Player extends GameEntity {
 			Player.SWORD_SWINGING_SPRITE_WIDTH,
 			Player.SWORD_SWINGING_SPRITE_HEIGHT
 		);
+		this.spearStabbingSprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.PlayerSpear),
+			Player.SPEAR_STAB_SPRITE_WIDTH,
+			Player.SPEAR_STAB_SPRITE_HEIGHT
+		);
+		this.bowShootingSprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.PlayerBow),
+			Player.BOW_SHOOT_SPRITE_WIDTH,
+			Player.BOW_SHOOT_SPRITE_HEIGHT
+		);
+		this.crossbowShootingSprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.PlayerCrossBow),
+			Player.CRBOW_SHOOT_SPRITE_WIDTH,
+			Player.CRBOW_SHOOT_SPRITE_HEIGHT
+		)
 		this.sprites = this.walkingSprites;
 
 		/**
