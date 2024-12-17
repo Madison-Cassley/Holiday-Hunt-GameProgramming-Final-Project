@@ -32,7 +32,6 @@ export default class Player extends GameEntity {
 	static MAX_SPEED = 200;
     static NORMAL_SPEED = 80;
 	static MAX_HEALTH = 6;  
-	static SCORE = 0;
 	
 
 
@@ -106,7 +105,7 @@ export default class Player extends GameEntity {
 		this.invulnerabilityTimer = null;
 		this.stateMachine = this.initializeStateMachine();
 		this.weapon = null;
-		this.score = Player.SCORE;
+		this.score = 0;
 	}
 
 	render() {
@@ -166,6 +165,10 @@ export default class Player extends GameEntity {
 		if(this.speed > Player.MAX_SPEED){
 			this.speed = Player.MAX_SPEED;
 		}
+	}
+
+	addPoints(points){
+		this.score +=points;
 	}
 
 	receiveDamage(damage) {

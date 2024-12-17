@@ -12,10 +12,12 @@ import Heart from '../../objects/Heart.js';
 import Dungeon from '../../objects/Dungeon.js';
 import Vector from '../../../lib/Vector.js';
 import Speed from '../../objects/Speed.js';
+import Player from '../../entities/Player.js';
 
 export default class Enemy extends GameEntity {
 	static WIDTH = 16;
 	static HEIGHT = 16;
+	static POINTS = 1;
 	
 
 	/**
@@ -43,6 +45,8 @@ export default class Enemy extends GameEntity {
 		sounds.play(SoundName.EnemyDeath);
 		const heartDropChance = 0.2;
 		const speedDropChance = 0.1;
+		const rooms = Dungeon.currentRoom
+		rooms.player.addPoints(Enemy.POINTS);
 
 		if(Math.random() < speedDropChance && !this.isDead){
 			//DROP SPEED POWER UP HERE

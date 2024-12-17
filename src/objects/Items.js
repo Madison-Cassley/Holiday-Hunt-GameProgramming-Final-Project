@@ -12,6 +12,7 @@ export default class Items extends GameObject {
 	static HEIGHT = 16;
     static STARTFRAME = 0;
     static ENDFRAME = 79;
+    static POINTS = 1;
 
 	/**
 	 * A toggle that the player can hit to open the dungeon doors.
@@ -40,7 +41,7 @@ export default class Items extends GameObject {
             sounds.play(SoundName.Item);
             this.room.openDoors();
             super.onConsume(consumer);
-            //consumer.score += 1;
+            consumer.addPoints(Items.POINTS);
         }
     }
 }

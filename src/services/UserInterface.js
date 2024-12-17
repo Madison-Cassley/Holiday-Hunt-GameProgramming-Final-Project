@@ -1,7 +1,7 @@
 import Sprite from "../../lib/Sprite.js";
 import Player from "../entities/Player.js";
 import ImageName from "../enums/ImageName.js";
-import { images } from "../globals.js";
+import { images, context, CANVAS_WIDTH } from "../globals.js";
 import Tile from "../objects/Tile.js";
 
 export default class UserInterface {
@@ -47,5 +47,10 @@ export default class UserInterface {
 			healthLeft -= 2;
 		}
 
+		//Render Score
+		context.font = '7px Daydream';
+		context.fillStyle = 'white';
+		context.textAlign = 'right';
+		context.fillText(`Score: ${this.player.score}`, CANVAS_WIDTH - 10, 10);
 	}
 }
