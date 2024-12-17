@@ -29,10 +29,11 @@ The player will move using `W,A,S,D` on their keyboards and will simply have to 
 Some things I would like to have but aren't 100% decided on/are not **_needed_** and are based on how much time I have:
 
 * Teacher character's in every other room saying encouraging things/jokes/puns (interactable with `Enter`)
-* Different level difficulties (more objects to collect + more enemies in harder modes)
+* Different level difficulties (more objects to collect + more enemies in harder modes + more rooms)
 * Time Trial Mode that saves your time
 * Easter Egg of my friend as an elf
 * Each weapon does different damage
+* You can save your score
 
 
 ## 📃 Requirements

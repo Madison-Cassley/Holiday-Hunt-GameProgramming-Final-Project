@@ -34,11 +34,11 @@ export default class VictoryState extends State {
 	}
 
 	render() {
-		context.font = '60px Christmas';
+		context.font = '50px Christmas';
 		context.fillStyle = 'green';
 		context.textBaseline = 'middle';
 		context.textAlign = 'center';
-		context.fillText('You did it!', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
+		context.fillText('You made it to the end!', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
 		context.font = '10px Daydream ';
 		context.fillStyle = 'white';
 		context.fillText(

@@ -1,6 +1,7 @@
 import EventName from '../enums/EventName.js';
 import Player from '../entities/Player.js';
 import Direction from '../enums/Direction.js';
+import GameStateName from '../enums/GameStateName.js'
 import {
 	canvas,
 	CANVAS_HEIGHT,
@@ -8,6 +9,7 @@ import {
 	context,
 	debug,
 	timer,
+	stateMachine,
 } from '../globals.js';
 import Room from './Room.js';
 import Tile from './Tile.js';
@@ -16,6 +18,8 @@ import Vector from '../../lib/Vector.js';
 export default class Dungeon {
 	/**@type{Room} */
 	static currentRoom;
+	ROOM_LIMIT = 5;
+	roomCount = 1;
 	
 	/**
 	 * Contains the rooms and player for the game.
@@ -38,16 +42,16 @@ export default class Dungeon {
 		this.isShifting = false;
 
 		canvas.addEventListener(EventName.ShiftUp, () =>
-			this.beginShifting(new Vector(0, -CANVAS_HEIGHT))
+			this.checkAndBeginShifting(new Vector(0, -CANVAS_HEIGHT))
 		);
 		canvas.addEventListener(EventName.ShiftDown, () =>
-			this.beginShifting(new Vector(0, CANVAS_HEIGHT))
+			this.checkAndBeginShifting(new Vector(0, CANVAS_HEIGHT))
 		);
 		canvas.addEventListener(EventName.ShiftLeft, () =>
-			this.beginShifting(new Vector(-CANVAS_WIDTH, 0))
+			this.checkAndBeginShifting(new Vector(-CANVAS_WIDTH, 0))
 		);
 		canvas.addEventListener(EventName.ShiftRight, () =>
-			this.beginShifting(new Vector(CANVAS_WIDTH, 0))
+			this.checkAndBeginShifting(new Vector(CANVAS_WIDTH, 0))
 		);
 
 		debug.watch('Player', {
@@ -89,6 +93,26 @@ export default class Dungeon {
 		this.nextRoom?.render();
 
 		context.restore();
+	}
+
+	/**
+	 * Checks the room count before shifting to the next room.
+	 * If the limit is reached, trigger the Victory State.
+	 * Otherwise, proceed to shift.
+	 *
+	 * @param {Vector} nextRoomPosition
+	 */
+	checkAndBeginShifting(nextRoomPosition) {
+		if (this.roomCount >= this.ROOM_LIMIT) {
+			// Trigger Victory State if room limit is reached
+			stateMachine.change(GameStateName.Transition, {
+				fromState: this,
+				toState: stateMachine.states[GameStateName.Victory],
+			});
+			return;
+		}
+		this.beginShifting(nextRoomPosition);
+		this.roomCount++; // Increment the room count only on valid shifts
 	}
 
 	/**

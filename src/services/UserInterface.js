@@ -47,6 +47,5 @@ export default class UserInterface {
 			healthLeft -= 2;
 		}
 
-
 	}
 }
