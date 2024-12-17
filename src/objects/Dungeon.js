@@ -15,10 +15,11 @@ import Room from './Room.js';
 import Tile from './Tile.js';
 import Vector from '../../lib/Vector.js';
 
+
 export default class Dungeon {
 	/**@type{Room} */
 	static currentRoom;
-	ROOM_LIMIT = 5;
+	ROOM_LIMIT = 2;
 	roomCount = 1;
 	
 	/**
@@ -109,6 +110,7 @@ export default class Dungeon {
 				fromState: this,
 				toState: stateMachine.states[GameStateName.Victory],
 			});
+			this.roomCount = 1;
 			return;
 		}
 		this.beginShifting(nextRoomPosition);

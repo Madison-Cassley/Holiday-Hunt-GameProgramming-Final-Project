@@ -2,6 +2,7 @@ import Input from '../../../lib/Input.js';
 import State from '../../../lib/State.js';
 import GameStateName from '../../enums/GameStateName.js';
 import SoundName from '../../enums/SoundName.js';
+import Dungeon from '../../objects/Dungeon.js';
 import {
 	CANVAS_HEIGHT,
 	CANVAS_WIDTH,
@@ -21,11 +22,18 @@ export default class GameOverState extends State {
 	}
 
 	enter() {
-		sounds.stop(SoundName.Music);
+		sounds.stop(SoundName.Jolly);
+		sounds.play(SoundName.GameOver);
 	}
 
 	update() {
-		if (input.isKeyPressed(Input.KEYS.ENTER)) {
+		// if (input.isKeyPressed(Input.KEYS.ENTER)) {
+		// 	stateMachine.change(GameStateName.Transition, {
+		// 		fromState: this,
+		// 		toState: stateMachine.states[GameStateName.WeaponSelect],
+		// 	});
+		// }
+		if (input.isKeyPressed(Input.KEYS.ESCAPE)) {
 			stateMachine.change(GameStateName.Transition, {
 				fromState: this,
 				toState: stateMachine.states[GameStateName.TitleScreen],
@@ -34,17 +42,40 @@ export default class GameOverState extends State {
 	}
 
 	render() {
-		context.font = '60px Zelda';
+		const room = Dungeon.currentRoom;
+		context.font = '60px Christmas';
 		context.fillStyle = 'crimson';
 		context.textBaseline = 'middle';
 		context.textAlign = 'center';
-		context.fillText('Game Over', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
-		context.font = '30px Zelda';
-		context.fillStyle = 'white';
+		context.fillText('You Died', CANVAS_WIDTH / 2, 80);
+		context.font = '15px Daydream ';
+		context.fillStyle = 'gold';
 		context.fillText(
-			'press enter to continue',
+			`Final Score: ${room.player.score}`,
 			CANVAS_WIDTH / 2,
-			CANVAS_HEIGHT - 40
+			CANVAS_HEIGHT - 90
+		);
+
+		context.font = '11px Daydream ';
+		context.fillStyle = 'crimson';
+		context.fillText(
+			'You can do better than that...',
+			CANVAS_WIDTH / 2,
+			CANVAS_HEIGHT - 70
+		);
+
+		context.fillStyle = 'white';
+		context.font = '7px Daydream ';
+		// context.fillText(
+		// 	'press ENTER to try again...which you should',
+		// 	CANVAS_WIDTH / 2,
+		// 	CANVAS_HEIGHT - 40
+		// );
+			
+		context.fillText(
+			'press ESCAPE to go back to the main menu...',
+			CANVAS_WIDTH / 2,
+			CANVAS_HEIGHT - 20
 		);
 	}
 }

@@ -131,6 +131,7 @@ export default class Player extends GameEntity {
 		this.health = Player.MAX_HEALTH;
 		this.isDead = false;
 		this.speed = Player.NORMAL_SPEED;
+		this.score = 0;
 		this.isInvulnerable = false;
 		this.alpha = 1;
 		this.invulnerabilityTimer?.clear();
@@ -174,6 +175,9 @@ export default class Player extends GameEntity {
 	receiveDamage(damage) {
 		sounds.play(SoundName.Pain);
 		this.health -= damage;
+		if(this.score > 0){
+			this.score -= 1;
+		}
 	}
 
 	becomeInvulnerable() {
