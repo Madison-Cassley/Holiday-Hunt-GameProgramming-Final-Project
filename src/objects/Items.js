@@ -1,7 +1,8 @@
 import GameObject from "./GameObject.js";
 import Sprite from "../../lib/Sprite.js";
 import ImageName from "../enums/ImageName.js";
-import { images } from "../globals.js";
+import { images, sounds } from "../globals.js";
+import SoundName from "../enums/SoundName.js";
 import Vector from "../../lib/Vector.js";
 import Player from "../entities/Player.js";
 import { getRandomNumber, getRandomPositiveInteger} from "../../lib/Random.js";
@@ -36,6 +37,7 @@ export default class Items extends GameObject {
 
 	onCollision(consumer) {
         if (consumer instanceof Player && !this.wasConsumed) {
+            sounds.play(SoundName.Item);
             this.room.openDoors();
             super.onConsume(consumer);
             //consumer.score += 1;
