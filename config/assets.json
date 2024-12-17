@@ -75,8 +75,8 @@
 		{
 			"name": "items",
 			"path": "./assets/images/Christmas_Stuff.png",
-			"width": 128,
-			"height": 128
+			"width": 256,
+			"height": 80
 		},
 		{
 			"name": "Wolf_Idle",
@@ -149,6 +149,18 @@
 		{
 			"name": "weapon",
 			"path": "./assets/sounds/weapon.wav",
+			"size": 1,
+			"volume": 0.1
+		},
+		{
+			"name": "Pain",
+			"path": "./assets/sounds/Pain.wav",
+			"size": 1,
+			"volume": 0.1
+		},
+		{
+			"name": "door",
+			"path": "./assets/sounds/door.wav",
 			"size": 1,
 			"volume": 0.1
 		}

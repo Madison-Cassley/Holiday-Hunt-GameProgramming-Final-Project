@@ -32,6 +32,7 @@ export default class Player extends GameEntity {
 	static MAX_SPEED = 200;
     static NORMAL_SPEED = 80;
 	static MAX_HEALTH = 6;  
+	static SCORE = 0;
 	
 
 
@@ -105,6 +106,7 @@ export default class Player extends GameEntity {
 		this.invulnerabilityTimer = null;
 		this.stateMachine = this.initializeStateMachine();
 		this.weapon = null;
+		this.score = Player.SCORE;
 	}
 
 	render() {
@@ -167,6 +169,7 @@ export default class Player extends GameEntity {
 	}
 
 	receiveDamage(damage) {
+		sounds.play(SoundName.Pain);
 		this.health -= damage;
 	}
 

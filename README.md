@@ -30,8 +30,8 @@ Some things I would like to have but aren't 100% decided on/are not **_needed_**
 
 * Teacher character's in every other room saying encouraging things/jokes/puns (interactable with `Enter`)
 * Different level difficulties (more objects to collect + more enemies in harder modes)
+* Time Trial Mode that saves your time
 * Easter Egg of my friend as an elf
-* Snowfalling animation (if outside)
 * Each weapon does different damage
 
 
@@ -112,6 +112,8 @@ All sounds were taken from [freesound.org](https://freesound.org)
 - [Weapon Selection](https://freesound.org/people/jeckkech/sounds/391663/)
 - [Background Music](https://freesound.org/people/Setuniman/sounds/207637/)
 - [Weapon Swing](https://freesound.org/people/Yap_Audio_Production/sounds/219004/)
+- [Player hurt](https://freesound.org/people/Yoshicakes77/sounds/703542/)
+- [Door Sound](https://pixabay.com/sound-effects/search/door/)
 
 ### 📚 References
 

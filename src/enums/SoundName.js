@@ -7,6 +7,8 @@ const SoundName = {
 	Select: 'Selection',
 	Jolly: 'Jolly',
 	Weapon: 'weapon',
+	Pain: 'Pain',
+	Door: 'door',
 };
 
 export default SoundName;

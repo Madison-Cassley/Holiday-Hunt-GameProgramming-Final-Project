@@ -11,9 +11,7 @@ const ImageName = {
     PlayerBow: 'bow',
     PlayerCrossBow: 'crossbow',
 	Tiles: 'room',
-	CandyCane: 'items',
-    Present: 'items',
-    SnowBall: 'items',
+	Items: 'items',
 };
 
 export default ImageName;

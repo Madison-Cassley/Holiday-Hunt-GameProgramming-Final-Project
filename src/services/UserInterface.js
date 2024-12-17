@@ -29,6 +29,7 @@ export default class UserInterface {
 		// Draw player hearts on the top of the screen.
 		let healthLeft = this.player.health;
 		let heartFrame = 0;
+		let score = this.player.score;
 
 		for (let i = 0; i < this.player.totalHealth / 2; i++) {
 			if (healthLeft > 1) {
@@ -45,5 +46,7 @@ export default class UserInterface {
 
 			healthLeft -= 2;
 		}
+
+
 	}
 }

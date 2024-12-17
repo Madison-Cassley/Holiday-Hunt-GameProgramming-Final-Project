@@ -13,6 +13,7 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH, images, timer, debug } from '../globals.js
 import Doorway from './Doorway.js';
 import Tile from './Tile.js';
 import Easing from '../../lib/Easing.js';
+import Items from '../objects/Items.js'
 
 export default class Room {
 	static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
@@ -329,6 +330,51 @@ export default class Room {
 	 */
 	generateObjects() {
 		const objects = [];
+		objects.push(
+			new Items(
+				new Vector(Items.WIDTH, Items.HEIGHT),
+				new Vector(
+					getRandomPositiveInteger(
+						Room.LEFT_EDGE + Items.WIDTH,
+						Room.RIGHT_EDGE - Items.WIDTH * 2
+					),
+					getRandomPositiveInteger(
+						Room.TOP_EDGE + Items.HEIGHT,
+						Room.BOTTOM_EDGE - Items.HEIGHT * 2
+					)
+				),
+				this
+			),
+			new Items(
+				new Vector(Items.WIDTH, Items.HEIGHT),
+				new Vector(
+					getRandomPositiveInteger(
+						Room.LEFT_EDGE + Items.WIDTH,
+						Room.RIGHT_EDGE - Items.WIDTH * 2
+					),
+					getRandomPositiveInteger(
+						Room.TOP_EDGE + Items.HEIGHT,
+						Room.BOTTOM_EDGE - Items.HEIGHT * 2
+					)
+				),
+				this
+			),
+			new Items(
+				new Vector(Items.WIDTH, Items.HEIGHT),
+				new Vector(
+					getRandomPositiveInteger(
+						Room.LEFT_EDGE + Items.WIDTH,
+						Room.RIGHT_EDGE - Items.WIDTH * 2
+					),
+					getRandomPositiveInteger(
+						Room.TOP_EDGE + Items.HEIGHT,
+						Room.BOTTOM_EDGE - Items.HEIGHT * 2
+					)
+				),
+				this
+			),
+
+		);
 
 		objects.push(...this.doorways);
 		
