@@ -22,15 +22,15 @@ In this puzzle/adventure game, the player is tasked with collecting different ch
 
 ## 🕹️ Gameplay
 
-Players begin with a short introduction with instruction on screen, they can start playing by pressing `Enter`. They will then be placed in the first room and have to start collecting the items (ranging from candycanes/presents/snowballs things like that). Once every item in the room is collected, the door will open to the next room (so on and so forth). There will be a score on the screen to keep track of how many items have been collected (1 point) and how many enemies you have killed. Killing the enemies/monsters is not mandatory to complete the game, but, if you want to get a higher score, you get 1 extra point for killing enemies. If the player is hit by an enemy, their score will go down by 1. The player has 3 lives, one life is equivilent to 1 hit from a monster, monsters can drop health when killed and can also drop speed boosts. If you get hit three times without healing, it's game over. When an enemy dies, a sound will play indicating their death, same thing for player death. There will also be a sound for collecting items.
+Players begin with a short introduction with instruction on screen, they can start playing by pressing `Enter`. They will then be placed in the first room and have to start collecting the items (ranging from candycanes/presents/snowballs things like that). Once an item in the room is collected, the door will open to the next room (so on and so forth), until they reach the end, there is a max of 5 rooms. The player is not obligated to collect each item, but, it will help their score. There will be a score on the screen to keep track of how many items have been collected (1 point) and how many enemies you have killed (2 points). Killing the enemies/monsters is not mandatory to complete the game, but, if you want to get a higher score, you get extra points for killing enemies. If the player is hit by an enemy, their score will go down by 1. The player has 6 lives, one life is equivilent to 1 hit from a monster, monsters can drop health when killed and can also drop speed boosts. If you get hit 6 times without healing, it's game over. When an enemy dies, a sound will play indicating their death, same thing for player getting hit. There will also be a sound for collecting items.
 
-The player will move using `W,A,S,D` on their keyboards and will simply have to touch items to collect them. The player can use `Space` to swing their weapon and kill enemies (only takes one hit to kill). In the Beginning the player will begin by selecting their weapon of choice (for style purposes, not for different damage)
+The player will move using `W,A,S,D` on their keyboards and will simply have to touch items to collect them. The player can use `Space` to swing their weapon and kill enemies (only takes one hit to kill). In the Beginning the player will begin by selecting their weapon of choice. You **loose** if you loose all your hearts, you **win** if you make it to the end.
 
 Some things I would like to have but aren't 100% decided on/are not **_needed_** and are based on how much time I have:
 
 * Teacher character's in every other room saying encouraging things/jokes/puns (interactable with `Enter`)
-* Different level difficulties (more objects to collect + more enemies in harder modes + more rooms)
-* Time Trial Mode that saves your time
+* Time Trial Mode that saves your time 
+* Endless Mode (go until you die while gradually getting harder i.e more enemies and rooms)
 * Easter Egg of my friend as an elf
 * Each weapon does different damage
 * You can save your score
