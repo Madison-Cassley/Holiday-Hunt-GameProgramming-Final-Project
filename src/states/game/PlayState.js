@@ -21,11 +21,11 @@ export default class PlayState extends State {
 		this.player.reset();
 		this.player.weapon = weapons.selectedWeapon;
 		this.dungeon = new Dungeon(this.player);
-		//sounds.play(SoundName.Jolly);
+		sounds.play(SoundName.Jolly);
 	}
 
 	exit() {
-		//sounds.stop(SoundName.Jolly);
+		sounds.stop(SoundName.Jolly);
 	}
 
 	update(dt) {
