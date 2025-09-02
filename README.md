@@ -106,4 +106,4 @@ All sounds were taken from [freesound.org](https://freesound.org)
 
 ### 📚 References
 
-Didn't use any references for information (despite what I listed in Above)
+Base file structure given to me by Vikram Singh in 2024 (used with permission)
