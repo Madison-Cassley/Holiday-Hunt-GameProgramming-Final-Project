@@ -14,7 +14,7 @@ The player will move using `W,A,S,D` on their keyboards and will simply have to 
 
 Some things I would like to have but aren't 100% decided on/are not **_needed_** and are based on how much time I have:
 
-* Teacher character's in every other room saying encouraging things/jokes/puns (interactable with `Enter`)
+* Character's in every other room saying encouraging things/jokes/puns (interactable with `Enter`)
 * Time Trial Mode that saves your time 
 * Endless Mode (go until you die while gradually getting harder i.e more enemies and rooms)
 * Easter Egg of my friend as an elf
@@ -28,15 +28,15 @@ Some things I would like to have but aren't 100% decided on/are not **_needed_**
 3. The player will have 3 hearts viewable in the top of the screen
 4. The player will lose one heart if they touch enemies/monsters
 5. The player will have a score count that goes up whenever they collect items/kill enemies
-6. The player will be able to swing their weapon by pressing space
+6. The player will be able to swing/use their weapon by pressing space
 7. The player can kill enemies with their weapon
 8. There will be a background for each room
 9. Each room will have a type of monster/enemy
 10. Each room will have at least 1 object to collect
 11. Each enemy will be walking around with their own animations
 12. Each enemy will be able to damage the player if the player comes in contact with them
-13. Each enemy has a 50% chance of dropping a heart for the player
-14. Enemy can drop speed boost 50% of the time
+13. Each enemy has a (code modifiable) chance of dropping a heart for the player
+14. Enemy has a (code modifiable) chance of dropping a speed boost for the player
 15. Enemies will die if hit by player's weapon
 16. Victory screen with final score
 17. Game Over screen
