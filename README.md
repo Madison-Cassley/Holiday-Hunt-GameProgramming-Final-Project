@@ -1,5 +1,7 @@
 # Sample Proposal - Christmas Adventure Game
 
+## Run using Live Server Extension on Visual Studio Code
+
 ## ✒️ Description
 
 In this puzzle/adventure game, the player is tasked with collecting different christmas related items to proceed through different parts of a winter/christmas landscape. In order to reach the end, they must collect each item in each room and avoid monsters along the way. 
